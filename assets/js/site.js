@@ -389,11 +389,13 @@
     /* `ajuste: 'conter'` mostra a arte inteira (banners com texto), sem cortar as bordas */
     const conter = n.ajuste === 'conter' ? ' cartao__midia--conter' : '';
     const fundo = n.fundo ? ` style="background:${n.fundo}"` : '';
+    /* `posicao: 'top'` ancora o recorte no alto, para capas com título em cima */
+    const posicao = n.posicao ? ` style="object-position:center ${n.posicao}"` : '';
 
     return `
       <article class="cartao${manchete} revelar" data-categoria="${n.categoria}">
         <div class="cartao__midia${conter}"${fundo}>
-          <img src="${n.imagem}" alt="${n.titulo}" loading="lazy" decoding="async">
+          <img src="${n.imagem}" alt="${n.titulo}"${posicao} loading="lazy" decoding="async">
         </div>
         <div class="cartao__corpo">
           <span class="etiqueta">${n.categoria}</span>

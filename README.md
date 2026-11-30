@@ -88,8 +88,10 @@ Adicione um bloco no **início** da lista `noticias` (o primeiro aparece primeir
   url: 'clube-flamengo.html',                // opcional, página interna ou link externo
   rotuloLink: 'Saiba mais',                  // opcional, texto do botão
   nota: 'Galeria de fotos',                  // opcional, texto no lugar do botão quando não há url
-  ajuste: 'conter', fundo: '#000000'         // opcional, para artes com texto: mostra a imagem
-},                                           //   inteira, sem cortar, sobre a cor da própria arte
+  ajuste: 'conter', fundo: '#000000',        // opcional, para artes com texto: mostra a imagem
+                                             //   inteira, sem cortar, sobre a cor da própria arte
+  posicao: 'top'                             // opcional, recorta a partir do alto (capas de vídeo
+},                                           //   com título em cima)
 ```
 
 A categoria vira automaticamente um filtro na home. Categoria nova = filtro novo, sem mexer em código.
@@ -219,7 +221,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261109b`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261130`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.

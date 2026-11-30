@@ -58,8 +58,18 @@ const DLC1 = {
      --------------------------------------------------------------------- */
   noticias: [
     {
-      id: 'reuniao-gabinete-resende',
+      id: 'podcast-dia-mundial-diabetes',
       destaque: true,
+      categoria: 'Saúde',
+      titulo: 'Dia Mundial do Diabetes: podcast especial dos Lions Clubes',
+      resumo: 'O diabetes é uma das principais causas globais do LCI e, como líderes humanitários, nosso papel na conscientização e na prevenção é fundamental. Para marcar a data, foi preparado um episódio especial de podcast, com informações essenciais, orientações práticas e histórias inspiradoras. Assista e compartilhe com os associados do seu clube: vamos engajar nossa rede, mobilizar lideranças e estimular campanhas de prevenção que salvam vidas. Nós Servimos!',
+      imagem: 'assets/img/noticias/podcast-dia-mundial-diabetes.webp',
+      posicao: 'top',
+      url: 'https://youtu.be/HAGaL2TYpkE',
+      rotuloLink: 'Assistir no YouTube'
+    },
+    {
+      id: 'reuniao-gabinete-resende',
       categoria: 'Distrito',
       titulo: '2ª Reunião do Gabinete Diretor do DLC-1, em Resende',
       resumo: 'A sede do Lions Clube Resende sediou, no dia 7 de novembro de 2026, a 2ª Reunião do Gabinete Diretor do Distrito LC-1, conduzida pela Governadora Silvia Regina. O encontro reuniu lideranças leonísticas, num ambiente democrático, para deliberar sobre diretrizes estratégicas, prestação de contas e projetos comunitários da gestão, com foco no fortalecimento do quadro associativo e na integração das ações sociais desenvolvidas pelos clubes de toda a região.',
