@@ -218,7 +218,7 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   }
   ```
 
-### Acesso aos clubes (topo da home)
+### Acesso aos clubes (logo abaixo das notícias)
 
 - **Bento**: à esquerda, o cartão azul "Acesse os Lions Clubes do DLC-1", com busca de clube
   (envia para `clubes.html?busca=...`) e os números de Lions, Leo e Castores, que abrem a
