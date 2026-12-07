@@ -58,16 +58,6 @@ const DLC1 = {
      --------------------------------------------------------------------- */
   noticias: [
     {
-      id: 'premio-viviane-zetola',
-      destaque: true,
-      categoria: 'Saúde',
-      titulo: 'Reconhecimento que inspira: Dra. Viviane Zétola recebe o Prêmio Profissional de Destaque 2026',
-      resumo: 'A neurologista e professora Dra. Viviane de Hiroki Flumignan Zétola, que também atua no Instituto Flumignano de Medicina, recebeu, no dia 25 de novembro, o Prêmio Profissional de Destaque no evento CELEBRA, do CHC-UFPR/HU Brasil: "Agradeço pelo reconhecimento e a todos que fazem parte da minha trajetória profissional. É uma satisfação ter meu trabalho valorizado por uma instituição tão importante".',
-      imagem: 'assets/img/noticias/premio-viviane-zetola.webp',
-      posicao: '15%',
-      nota: '25 de novembro de 2026'
-    },
-    {
       id: 'podcast-dia-mundial-diabetes',
       destaque: true,
       categoria: 'Saúde',
@@ -77,6 +67,22 @@ const DLC1 = {
       posicao: 'top',
       url: 'https://youtu.be/HAGaL2TYpkE',
       rotuloLink: 'Assistir no YouTube'
+    },
+    /* Anúncio de patrocinador: aparece como faixa compacta na linha do tempo, com a marca
+       e o botão para o site. `anuncio` troca o cartão comum por esse formato. */
+    {
+      id: 'premio-viviane-zetola',
+      categoria: 'Saúde',
+      titulo: 'Reconhecimento que inspira: Dra. Viviane Zétola recebe o Prêmio Profissional de Destaque 2026',
+      resumo: 'A neurologista e professora Dra. Viviane de Hiroki Flumignan Zétola, que também atua no Instituto Flumignano de Medicina, recebeu, no dia 25 de novembro, o Prêmio Profissional de Destaque no evento CELEBRA, do CHC-UFPR/HU Brasil: "Agradeço pelo reconhecimento e a todos que fazem parte da minha trajetória profissional. É uma satisfação ter meu trabalho valorizado por uma instituição tão importante".',
+      imagem: 'assets/img/noticias/premio-viviane-zetola.webp',
+      anuncio: {
+        marca: 'Instituto Flumignano de Medicina',
+        logo: 'assets/img/anuncios/instituto-flumignano.webp',
+        fundo: '#14305c',
+        url: 'https://www.medicina.flumignano.com/',
+        rotulo: 'Conhecer o Instituto'
+      }
     },
     {
       id: 'reuniao-gabinete-resende',

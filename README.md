@@ -198,6 +198,18 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   foto preenche o quadrado, mesmo nas artes marcadas com `ajuste: 'conter'`) e texto à
   direita. A manchete continua grande.
 - **Fotos** aparecem com as cores reais, sem véu por cima.
+- **Anúncio de patrocinador**: uma notícia com o campo `anuncio` vira uma faixa compacta, com
+  selo "Patrocinador", tom dourado e a marca com botão para o site do patrocinador:
+
+  ```js
+  anuncio: {
+    marca: 'Instituto Flumignano de Medicina',
+    logo: 'assets/img/anuncios/instituto-flumignano.webp',
+    fundo: '#14305c',                          // opcional, cor por trás da logo
+    url: 'https://www.medicina.flumignano.com/',
+    rotulo: 'Conhecer o Instituto'
+  }
+  ```
 
 ## Versão mobile
 
@@ -235,7 +247,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261207`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261207b`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.

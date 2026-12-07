@@ -392,6 +392,28 @@
     /* `posicao: 'top'` ancora o recorte no alto, para capas com título em cima */
     const posicao = n.posicao ? ` style="object-position:center ${n.posicao}"` : '';
 
+    /* Anúncio de patrocinador: faixa compacta com selo, texto e a marca com o botão para o
+       site do patrocinador. O cartão inteiro leva ao site (mesmo esquema do cartão com link). */
+    if (n.anuncio) {
+      const a = n.anuncio;
+      return `
+      <article class="cartao cartao--anuncio cartao--link revelar" data-categoria="${n.categoria}">
+        <div class="cartao__midia">
+          <img src="${n.imagem}" alt="${n.titulo}" loading="lazy" decoding="async">
+        </div>
+        <div class="cartao__corpo">
+          <span class="etiqueta etiqueta--ouro">Patrocinador</span>
+          <h3 class="cartao__titulo">${n.titulo}</h3>
+          <p class="cartao__texto" id="resumo-${n.id}">${n.resumo}</p>
+          <button class="cartao__mais" type="button" aria-expanded="false" aria-controls="resumo-${n.id}" hidden>Continuar lendo</button>
+        </div>
+        <div class="anuncio__marca">
+          <img src="${a.logo}" alt="${a.marca}"${a.fundo ? ` style="background:${a.fundo}"` : ''} loading="lazy" decoding="async">
+          <a class="cartao__link" href="${a.url}" target="_blank" rel="noopener">${a.rotulo || 'Conhecer'} ${ICONES.seta}</a>
+        </div>
+      </article>`;
+    }
+
     /* com link, o cartão inteiro vira área de clique (o ::after do link cobre o cartão);
        o botão "Continuar lendo" fica por cima dessa área */
     const clicavel = n.url ? ' cartao--link' : '';

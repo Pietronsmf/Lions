@@ -579,6 +579,23 @@ a.contato-item:active{transform:scale(.985)}
    com a cor da própria arte */
 .cartao__midia--conter img{object-fit:contain}
 
+/* Anúncio de patrocinador na linha do tempo: faixa compacta da largura da grade, com tom
+   dourado suave e a marca à direita, para não ser confundido com uma notícia do Distrito */
+.cartao--anuncio{
+  grid-column:1 / -1;flex-direction:row;align-items:stretch;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--lions-gold) 10%,var(--surface)),var(--surface) 60%);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--lions-gold) 50%,var(--line));
+}
+.cartao--anuncio .cartao__midia{flex:0 0 180px;aspect-ratio:auto;min-height:180px}
+.cartao--anuncio .cartao__corpo{padding:1.1rem 1.4rem;justify-content:center;gap:.45rem}
+.cartao--anuncio .cartao__titulo{font-size:1.08rem}
+.cartao--anuncio .cartao__texto{font-size:.95rem;-webkit-line-clamp:3;line-clamp:3}
+.anuncio__marca{
+  flex:0 0 220px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:.75rem;padding:1.1rem 1.4rem 1.1rem 0;
+}
+.anuncio__marca img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:var(--r-sm)}
+
 /* Envie sua notícia: canal de pauta abaixo da grade */
 .pauta{
   margin-top:clamp(1.75rem,1.4rem + 1.2vw,2.5rem);
@@ -1052,6 +1069,11 @@ a.pilar:active{transform:scale(.985)}
   .cartao:not(.cartao--destaque) .cartao__rodape{padding-top:.2rem}
   .cartao:not(.cartao--destaque) .etiqueta{padding:.2rem .5rem;font-size:.66rem}
   .mais-noticias .botao{width:100%}
+  /* anúncio no celular: mesma linha compacta das notícias, com a marca e o botão embaixo */
+  .cartao--anuncio{flex-wrap:wrap}
+  .cartao--anuncio .cartao__midia{min-height:0}
+  .anuncio__marca{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between;padding:.2rem 0 0;gap:.75rem}
+  .anuncio__marca img{width:116px}
   .hero__selo{font-size:.7rem;gap:.45rem;padding:.38rem .85rem .38rem .4rem;margin-bottom:1.1rem}
   .hero__selo b{font-size:.66rem;white-space:nowrap;padding:.2rem .55rem}
   .hero__titulo em{white-space:normal}
