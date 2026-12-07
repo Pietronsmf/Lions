@@ -762,11 +762,18 @@ a.pilar:active{transform:scale(.985)}
 /* Lista de clubes */
 .lista-clubes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(258px,100%),1fr));gap:.6rem}
 .clube{
-  display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;min-height:56px;
+  position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;column-gap:.8rem;
+  padding:.8rem 1rem;min-height:56px;
   background:var(--surface);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);
-  font-size:.92rem;font-weight:600;
+  font-size:.95rem;font-weight:600;
   transition:box-shadow var(--t-ui) var(--ease-out),transform var(--t-ui) var(--ease-out);
 }
+/* clube com página: o link vai para baixo do nome (o nome não quebra em 3 linhas)
+   e a linha inteira vira área de clique */
+.clube:has(.clube__pagina) .clube__marcador{grid-row:1 / span 2}
+.clube__pagina::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.clube:has(.clube__pagina:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.clube__pagina:focus-visible{outline:none}
 .clube__marcador{
   width:32px;height:32px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;
   background:color-mix(in srgb,var(--brand) 11%,transparent);color:var(--brand);
@@ -774,8 +781,8 @@ a.pilar:active{transform:scale(.985)}
 }
 .clube--leo .clube__marcador{background:color-mix(in srgb,var(--roxo) 12%,transparent);color:var(--roxo)}
 .clube--castor .clube__marcador{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink-2)}
-.clube__nome{flex:1;min-width:0}
-.clube__pagina{display:inline-flex;align-items:center;gap:.25rem;color:var(--brand);font-weight:700;font-size:.76rem;white-space:nowrap}
+.clube__nome{min-width:0}
+.clube__pagina{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:.25rem;margin-top:.1rem;color:var(--brand);font-weight:700;font-size:.8rem;white-space:nowrap}
 .clube__pagina svg{width:14px;height:14px}
 
 /* Linha do tempo de governadores */
@@ -947,7 +954,8 @@ a.pilar:active{transform:scale(.985)}
   .indice__lista a:hover{color:var(--brand);background:var(--surface-2)}
   .chip:hover{border-color:var(--brand);color:var(--brand)}
   .chip.is-ativo:hover{color:#fff}
-  .clube:hover{box-shadow:0 0 0 1px var(--brand),var(--shadow-sm);transform:translateX(2px)}
+  /* só clube com página reage ao mouse */
+  .clube:has(.clube__pagina):hover{box-shadow:0 0 0 1px var(--brand),var(--shadow-sm);transform:translateX(2px)}
   .governador:hover{box-shadow:0 0 0 1px var(--brand),var(--shadow-sm)}
   .governador--atual:hover{box-shadow:0 0 0 1.5px var(--lions-gold),var(--shadow)}
   .apoiador:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--brand),var(--shadow)}
@@ -1032,6 +1040,9 @@ a.pilar:active{transform:scale(.985)}
      esquerda e texto à direita, como num app de notícias; a manchete segue grande */
   .cartao:not(.cartao--destaque){flex-direction:row;align-items:flex-start;gap:.9rem;padding:1rem}
   .cartao:not(.cartao--destaque) .cartao__midia{flex:0 0 92px;width:92px;aspect-ratio:1/1;border-radius:var(--r-sm)}
+  /* na miniatura a arte inteira ficaria ilegível: o recorte preenche o quadrado
+     (o título já está escrito ao lado); vale também para o `posicao` das capas */
+  .cartao:not(.cartao--destaque) .cartao__midia--conter img{object-fit:cover}
   .cartao:not(.cartao--destaque) .cartao__corpo{padding:0;gap:.45rem;min-width:0}
   .cartao:not(.cartao--destaque) .cartao__titulo{font-size:1.04rem}
   .cartao:not(.cartao--destaque) .cartao__texto{font-size:.95rem;-webkit-line-clamp:3;line-clamp:3}

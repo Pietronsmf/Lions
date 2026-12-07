@@ -169,7 +169,11 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   Arial é a alternativa oficial (Windows) e Roboto cobre o Android. São fontes do sistema:
   nada a baixar, nenhuma requisição a terceiros. Pesos usados: regular, médio e negrito.
 - **Formas**: botões, chips e busca em pílula; etiquetas com 6px; cartões com 20px;
-  blocos de destaque com 28px.
+  blocos de destaque com 28px. Cartões e blocos usam borda única de 1px, sem anel duplo.
+- **Leitura**: texto base de 17px e resumos de 16px, pensando no público mais velho.
+- **Hierarquia**: seções de conteúdo com título à esquerda; faixas de chamada (causas,
+  convite) centralizadas. Seções de apoio, como a dos patrocinadores, usam o cabeçalho
+  compacto (`.cabecalho-secao--compacto`) para não disputar com as notícias.
 - **Ações**: a ação principal de cada bloco é um botão; a secundária é um link com seta
   (`.link-seta`). O botão dourado leva a seta num círculo próprio (`.botao--com-icone`).
 - **Rótulos acima dos títulos** (`.sobretitulo`): no máximo um a cada três seções. O do topo
@@ -180,11 +184,20 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   em dispositivos com mouse. Com "reduzir movimento" ligado, os deslocamentos somem e ficam
   apenas as transições de opacidade.
 
-### Manchete das notícias
+### Linha do tempo das notícias
 
-A primeira notícia de `dados.js` com `destaque: true` ocupa a linha inteira da grade, em
-layout horizontal no computador. A área da imagem fica perto de 2:1, então banners com
-texto não são cortados.
+- **Manchete**: a primeira notícia de `dados.js` com `destaque: true` ocupa a linha inteira
+  da grade, em layout horizontal no computador, com o resumo completo.
+- **Na home** aparecem a manchete e as 6 seguintes; o botão "Ver todas as notícias" revela
+  o resto. Escolher um tema também mostra todas as notícias daquele tema.
+- **Resumos** ficam em até 4 linhas. "Continuar lendo" só aparece quando o texto foi de
+  fato cortado, e abre o resumo no próprio cartão.
+- **Cartão com link** (`url`) é inteiro clicável e reage ao mouse; cartão sem link não
+  reage, porque não leva a lugar nenhum.
+- **No celular** cada notícia vira uma linha compacta: miniatura quadrada à esquerda (a
+  foto preenche o quadrado, mesmo nas artes marcadas com `ajuste: 'conter'`) e texto à
+  direita. A manchete continua grande.
+- **Fotos** aparecem com as cores reais, sem véu por cima.
 
 ## Versão mobile
 
@@ -209,8 +222,9 @@ Testado de 320px a 1600px, em todas as páginas, sem rolagem horizontal.
 - **Índice das páginas longas** aparece **antes** do texto, compacto e com rolagem própria.
 - **Logos dos apoiadores** em duas colunas, com a última linha centralizada; demais
   grades em coluna única.
-- **Notícias**: no celular aparecem as 6 primeiras e o botão "Ver mais notícias" revela o
-  resto (escolher um tema também mostra todas daquele tema). No computador todas aparecem.
+- **Notícias**: linhas compactas com miniatura, resumo em 3 linhas (ver "Linha do tempo").
+- **Clubes com página**: o link fica embaixo do nome, que assim não quebra em 3 linhas, e a
+  linha inteira é clicável.
 - **Sóis de raios** reduzidos abaixo de 900px, com o deslocamento proporcional ao tamanho
   (metade do sol para fora). No hero do celular só fica o sol de baixo, porque o de cima
   bateria no selo do ano leonístico.
