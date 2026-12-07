@@ -218,6 +218,19 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   }
   ```
 
+### Acesso aos clubes (topo da home)
+
+- **Bento**: à esquerda, o cartão azul "Acesse os Lions Clubes do DLC-1", com busca de clube
+  (envia para `clubes.html?busca=...`) e os números de Lions, Leo e Castores, que abrem a
+  lista já filtrada (`clubes.html?tipo=leo`). À direita, Doe, Liderança e Subsídios numa
+  lista com ícone, texto e seta.
+- `clubes.html` aceita `?busca=` e `?tipo=` (lions, leo, castor): já abre filtrada e rola
+  até a lista.
+- **Moldura dupla** (`.moldura` + `.moldura__nucleo`): casca translúcida com contorno fino e o
+  núcleo dentro, com cantos concêntricos. Usada no acesso e nos patrocinadores.
+- **Patrocinadores**: selo "Patrocinadores" acima do título e o convite "Quer patrocinar o
+  site? Fale com o Distrito", que abre o pop-up de contato.
+
 ### Fim da home
 
 - **Patrocinadores** ("Quem caminha ao nosso lado"): uma barra única, com os logos separados
@@ -266,7 +279,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261211`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261212`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.

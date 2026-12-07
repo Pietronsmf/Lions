@@ -701,7 +701,22 @@
         aplicar();
       });
     }
+
+    /* Vindo da busca ou dos números da home (clubes.html?busca=flamengo, ?tipo=leo): já abre
+       filtrado e rola até a lista, para o resultado aparecer sem procurar */
+    const params = new URLSearchParams(location.search);
+    const tipoInicial = params.get('tipo');
+    const termoInicial = (params.get('busca') || '').trim();
+    if (filtros && tipoInicial && grupos[tipoInicial]) {
+      const chip = $(`[data-tipo="${tipoInicial}"]`, filtros);
+      if (chip) chip.click();
+    }
+    if (busca && termoInicial) busca.value = termoInicial;
     aplicar();
+    if (tipoInicial || termoInicial) {
+      const painel = $('.painel-ferramentas');
+      if (painel) requestAnimationFrame(() => painel.scrollIntoView({ block: 'start' }));
+    }
   }
 
   /* =======================================================================

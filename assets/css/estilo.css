@@ -34,7 +34,7 @@ ul,ol{list-style:none}
 .ic{width:1.25em;height:1.25em;flex-shrink:0}
 /* controles: resposta imediata ao toque e sem seleção acidental do rótulo */
 a,button,[role="button"],summary,label{touch-action:manipulation}
-button,.botao,.chip,.botao-icone,.botao-contato,.acordeao__gatilho,.atalho,.voltar-topo{
+button,.botao,.chip,.botao-icone,.botao-contato,.acordeao__gatilho,.acesso__item,.voltar-topo{
   -webkit-user-select:none;user-select:none;
 }
 /* 16px é o mínimo que impede o iOS de dar zoom ao focar o campo */
@@ -198,13 +198,8 @@ strong{font-weight:700;color:var(--ink)}
 
 .cabecalho-secao{max-width:64ch;margin-bottom:clamp(1.75rem,1.4rem + 1.4vw,2.6rem)}
 .cabecalho-secao--centro{margin-inline:auto;text-align:center}
-/* Seção de apoio (patrocinadores): título e frase numa linha só, sem disputar com as notícias */
-.cabecalho-secao--compacto{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.4rem 2rem;margin-bottom:1.4rem}
-.cabecalho-secao--compacto h2{font-size:var(--fs-xl)}
-.cabecalho-secao--compacto h2::after{width:44px;height:3px;margin-top:.7rem}
 /* sem o traço dourado sob o título (patrocinadores e causas da home) */
 .cabecalho-secao.sem-regua h2::after{content:none}
-.cabecalho-secao--compacto .subtitulo-secao{margin-top:0;font-size:var(--fs-base)}
 .sobretitulo{
   display:inline-flex;align-items:center;gap:.55rem;
   font-family:var(--font-display);font-size:var(--fs-xs);font-weight:700;
@@ -507,28 +502,129 @@ a.contato-item:active{transform:scale(.985)}
 .migalhas a{border-radius:4px;transition:color var(--t-ui)}
 .migalhas span{opacity:.55}
 
-/* ---------- 13. Atalhos (acesso rápido): um painel só, dividido em células ---------- */
-.atalhos{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  background:var(--surface);border-radius:var(--r-xl);overflow:hidden;
-  box-shadow:0 0 0 1px var(--line),var(--shadow);
+/* ---------- 13. Moldura dupla, selo de seção e acesso aos clubes ----------
+   Moldura dupla: uma casca translúcida com contorno finíssimo e, dentro dela, o núcleo com
+   cantos concêntricos (raio de fora menos o respiro). Dá ao bloco o ar de uma peça
+   encaixada numa bandeja, em vez de um cartão chapado no fundo. */
+.moldura{
+  padding:.45rem;border-radius:var(--r-xl);
+  background:color-mix(in srgb,var(--brand) 5%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 11%,transparent);
 }
-.atalho{
-  position:relative;display:flex;flex-direction:column;gap:.55rem;padding:1.6rem 1.5rem 1.5rem;
+.moldura__nucleo{
+  border-radius:calc(var(--r-xl) - .45rem);background:var(--surface);overflow:hidden;
+  box-shadow:0 0 0 1px var(--line),0 18px 40px -26px rgba(10,61,170,.28);
+}
+/* selo pequeno acima do título: diz do que a seção trata quando o título é uma frase */
+.selo-secao{
+  display:inline-flex;align-items:center;padding:.32rem .8rem;margin-bottom:.85rem;border-radius:999px;
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 8%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 16%,transparent);
+}
+
+/* Acesso: bento assimétrico. À esquerda a ação principal (achar um clube), maior e azul, com
+   busca e os números como atalhos; à direita as outras três ações numa lista. */
+.acesso{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1rem,.7rem + 1vw,1.5rem);align-items:stretch}
+.acesso__principal{
+  padding:.45rem;border-radius:var(--r-xl);
+  background:color-mix(in srgb,var(--brand) 9%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 15%,transparent);
+}
+.acesso__conteudo{
+  position:relative;isolation:isolate;overflow:hidden;height:100%;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.05rem;
+  padding:clamp(1.6rem,1.2rem + 2vw,2.8rem);border-radius:calc(var(--r-xl) - .45rem);color:#fff;
+  background:
+    var(--raios) no-repeat right -128px top -138px / 280px 280px,
+    radial-gradient(640px 380px at 72% 38%,var(--lions-blue-400) 0%,transparent 66%),
+    linear-gradient(140deg,var(--lions-blue-900),var(--lions-blue));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 26px 50px -30px rgba(5,33,94,.6);
+}
+.acesso__conteudo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--grao)}
+.acesso__icone{
+  width:52px;height:52px;border-radius:var(--r);display:grid;place-items:center;
+  background:var(--lions-gold);color:var(--lions-blue-900);box-shadow:0 10px 24px -12px rgba(249,201,17,.8);
+}
+.acesso__icone svg{width:28px;height:28px}
+.acesso__titulo{color:#fff;font-size:clamp(1.65rem,1.2rem + 1.7vw,2.45rem);line-height:1.06;letter-spacing:-.03em;max-width:15ch}
+.acesso__titulo .realce{color:var(--lions-gold)}
+.acesso__texto{color:rgba(255,255,255,.84);font-size:var(--fs-md);max-width:42ch;margin-top:-.35rem}
+
+/* busca em moldura dupla: cápsula translúcida, campo branco dentro, botão dourado ao lado */
+.busca-clube{
+  display:flex;align-items:center;gap:.4rem;width:100%;max-width:560px;margin-top:.35rem;padding:.38rem;
+  border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+  transition:box-shadow var(--t-ui) var(--ease-out);
+}
+.busca-clube:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--lions-gold)}
+.busca-clube__campo{
+  flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;height:50px;padding:0 1.1rem;
+  border-radius:999px;background:#fff;color:#0c1528;cursor:text;
+}
+.busca-clube__campo svg{width:18px;height:18px;flex-shrink:0;color:#5f6b84}
+.busca-clube__campo input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:#0c1528;font-size:max(1rem,16px)}
+.busca-clube__campo input:focus{outline:none}
+.busca-clube__campo input::placeholder{color:#5f6b84;opacity:1}
+.busca-clube .botao{height:50px;flex-shrink:0}
+/* celular: o botão vira só o círculo dourado com a seta, e o campo fica com o espaço */
+@media (max-width:560px){
+  .busca-clube__rotulo{display:none}
+  .busca-clube__botao{width:50px;padding:0;justify-content:center}
+  .busca-clube__botao .botao__icone{margin:0}
+}
+
+/* números de clubes: atalhos que abrem a lista já filtrada por tipo */
+.acesso__numeros{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:.15rem 0 0}
+.acesso__numeros a{
+  display:inline-flex;align-items:baseline;gap:.35rem;min-height:40px;padding:.5rem .9rem;border-radius:999px;
+  background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  color:rgba(255,255,255,.86);font-size:.9rem;font-weight:600;
   transition:background-color var(--t-ui) var(--ease-out),transform var(--t-press) var(--ease-out);
 }
-.atalho + .atalho{box-shadow:inset 1px 0 0 var(--line)}
-.atalho:active{transform:scale(.985)}
-.atalho__icone{
-  width:44px;height:44px;border-radius:var(--r);display:grid;place-items:center;margin-bottom:.35rem;
+.acesso__numeros a:active{transform:scale(.97)}
+.acesso__numeros b{color:#fff;font-size:1.02rem;font-variant-numeric:tabular-nums}
+
+/* lista das outras ações, em moldura dupla */
+.acesso__atalhos{
+  display:flex;padding:.45rem;border-radius:var(--r-xl);
+  background:color-mix(in srgb,var(--brand) 5%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 11%,transparent);
+}
+.acesso__lista{
+  flex:1;display:flex;flex-direction:column;border-radius:calc(var(--r-xl) - .45rem);overflow:hidden;
+  background:var(--surface);box-shadow:0 0 0 1px var(--line),0 18px 40px -26px rgba(10,61,170,.28);
+}
+.acesso__item{
+  flex:1;display:flex;align-items:center;gap:1rem;padding:1.2rem 1.35rem;
+  transition:background-color var(--t-ui) var(--ease-out);
+}
+.acesso__item + .acesso__item{box-shadow:inset 0 1px 0 var(--line)}
+.acesso__item-icone{
+  width:46px;height:46px;border-radius:var(--r);display:grid;place-items:center;flex-shrink:0;
   background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);
 }
-.atalho__icone svg{width:24px;height:24px}
-/* título em bloco com a seta em linha: quando o título quebra, a seta segue a última
-   palavra em vez de ficar solta na lateral */
-.atalho h3{font-size:1.06rem;letter-spacing:-.015em;line-height:1.25}
-.atalho h3 svg{display:inline-block;vertical-align:-.12em;margin-left:.3rem;width:16px;height:16px;color:var(--brand);transition:transform var(--t-ui) var(--ease-out)}
-.atalho p{color:var(--ink-2);font-size:.95rem;line-height:1.55}
+.acesso__item-icone svg{width:24px;height:24px}
+.acesso__item-texto{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.acesso__item-texto b{font-size:1.06rem;line-height:1.25;letter-spacing:-.012em;color:var(--ink)}
+.acesso__item-texto span{font-size:.93rem;line-height:1.45;color:var(--ink-2)}
+/* seta no seu próprio círculo, como nos botões; ela é quem "se move" no toque e no mouse */
+.acesso__item-seta{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  background:var(--surface-2);color:var(--brand);
+  transition:transform var(--t-ui) var(--ease-out),background-color var(--t-ui) var(--ease-out),color var(--t-ui) var(--ease-out);
+}
+.acesso__item-seta svg{width:17px;height:17px}
+.acesso__item:active .acesso__item-seta{transform:scale(.9)}
+
+/* patrocinadores: título à esquerda, convite para patrocinar à direita */
+.patrocinio__topo{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2.5rem;
+  margin-bottom:clamp(1.25rem,1rem + 1vw,1.75rem);
+}
+.patrocinio__topo .cabecalho-secao{margin-bottom:0}
+.patrocinio__topo h2{font-size:var(--fs-xl)}
+.patrocinio__topo .subtitulo-secao{margin-top:.5rem;font-size:var(--fs-base)}
 
 /* ---------- 14. Cartões de notícia (linha do tempo) ----------
    Linguagem editorial: foto com as cores reais, rótulo, título, resumo de até 4 linhas.
@@ -736,7 +832,7 @@ a.pilar:active{transform:scale(.985)}
 
 /* ---------- 17. Causas na home ----------
    Título e texto em cima, com o botão à direita; embaixo, as oito causas num painel só,
-   dividido em células por linhas finas (como o painel de atalhos do topo). Cada célula leva
+   dividido em células por linhas finas (como a lista de acesso do topo). Cada célula leva
    ao trecho da causa em causas.html. */
 .causas-home__topo{
   display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;
@@ -928,7 +1024,6 @@ a.pilar:active{transform:scale(.985)}
    encaixada em cada logo (o próximo aparece pela metade, convidando a deslizar). */
 .apoiadores__lista{
   list-style:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
-  background:var(--surface);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--shadow-sm);
 }
 .apoiadores__lista li{box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
 .apoiador{
@@ -1042,8 +1137,9 @@ a.pilar:active{transform:scale(.985)}
 
   .migalhas a:hover{color:var(--lions-gold)}
 
-  .atalho:hover{background:var(--surface-2)}
-  .atalho:hover h3 svg{transform:translateX(3px)}
+  .acesso__item:hover{background:var(--surface-2)}
+  .acesso__item:hover .acesso__item-seta{background:var(--brand);color:#fff;transform:translateX(3px)}
+  .acesso__numeros a:hover{background:rgba(255,255,255,.16)}
 
   /* só cartão com link reage: o que não leva a lugar nenhum não finge ser botão */
   .cartao--link:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line-strong),var(--shadow-lg)}
@@ -1117,10 +1213,7 @@ a.pilar:active{transform:scale(.985)}
   .indice{position:static;order:-1;margin-bottom:.5rem}
   .indice__lista{max-height:min(46vh,260px);padding-right:.2rem}
   .indice__lista a{padding-block:.6rem}
-  .atalhos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .atalho + .atalho{box-shadow:none}
-  .atalho:nth-child(even){box-shadow:inset 1px 0 0 var(--line)}
-  .atalho:nth-child(n+3){border-top:1px solid var(--line)}
+  .acesso{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
   :root{--header-h:66px}
@@ -1193,10 +1286,9 @@ a.pilar:active{transform:scale(.985)}
   .chip{flex:0 0 auto;scroll-snap-align:start}
   .governador{grid-template-columns:92px 1fr;gap:.7rem;padding:.7rem .85rem}
   .governador__selo{grid-column:1 / -1}
-  .atalhos{grid-template-columns:1fr}
-  .atalho:nth-child(even){box-shadow:none}
-  .atalho + .atalho{border-top:1px solid var(--line)}
-  .atalho{padding:1.25rem 1.25rem 1.3rem}
+  .acesso__item{padding:1.05rem 1.1rem;gap:.85rem}
+  .acesso__item-icone{width:42px;height:42px}
+  .busca-clube__campo{padding:0 .9rem}
   .rodape__grade{grid-template-columns:1fr;gap:var(--sp-6)}
 }
 
@@ -1206,7 +1298,7 @@ a.pilar:active{transform:scale(.985)}
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
   /* menos movimento não é zero resposta: opacidade e cor continuam, deslocamentos saem */
   .revelar{transform:none!important;transition:opacity .25s ease!important}
-  :where(.cartao,.pilar,.botao,.clube,.apoiador,.atalho,.chip,.botao-icone,.botao-contato,.causa-mini,
+  :where(.cartao,.pilar,.botao,.clube,.apoiador,.acesso__item,.acesso__item-seta,.acesso__numeros a,.chip,.botao-icone,.botao-contato,.causa-mini,
          .contato-item,.rodape__social,.rodape__logo,.voltar-topo,.governador,.cartao__midia img,
          .cartao__link svg,.botao__icone,.link-seta svg,.marca__emblema){transform:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
