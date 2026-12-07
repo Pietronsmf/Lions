@@ -379,9 +379,17 @@
      ======================================================================= */
   /* papel: 'manchete' (cartão só de texto, título grande), 'vitrine' (título branco sobre a
      foto, ao lado da manchete) ou nenhum (cartão comum da linha do tempo) */
+  /* Destino do clique numa notícia: o link dela (vídeo, página do clube, site externo) ou,
+     quando não há link, a página própria da notícia (noticia.html?id=...). */
+  const destinoNoticia = (n) => {
+    if (n.url) return { href: n.url, attrs: /^https?:/.test(n.url) ? ' target="_blank" rel="noopener"' : '' };
+    return { href: `noticia.html?id=${encodeURIComponent(n.id)}`, attrs: '' };
+  };
+
   function cartaoNoticia(n, papel) {
     const externo = n.url && /^https?:/.test(n.url);
     const atributos = externo ? ' target="_blank" rel="noopener"' : '';
+    const destino = destinoNoticia(n);
     const manchete = papel === 'manchete' ? ' cartao--destaque' : '';
 
     const acao = n.url
@@ -419,8 +427,8 @@
        o botão "Continuar lendo" fica por cima dessa área */
     const clicavel = n.url ? ' cartao--link' : '';
 
-    /* Vitrine: a foto ocupa o cartão e o título fica por cima, em branco. O título abre o
-       leitor da notícia, que traz o resumo completo e o botão do link. */
+    /* Vitrine: a foto ocupa o cartão e o título fica por cima, em branco. O clique vai
+       direto para a notícia. */
     if (papel === 'vitrine') {
       return `
       <article class="cartao cartao--vitrine cartao--link revelar" data-categoria="${n.categoria}" data-id="${n.id}">
@@ -429,7 +437,7 @@
         </div>
         <div class="cartao__corpo">
           <span class="etiqueta">${n.categoria}</span>
-          <h3 class="cartao__titulo"><a class="cartao__abrir" href="#noticia-${n.id}">${n.titulo}</a></h3>
+          <h3 class="cartao__titulo"><a class="cartao__abrir" href="${destino.href}"${destino.attrs}>${n.titulo}</a></h3>
         </div>
       </article>`;
     }
@@ -448,8 +456,8 @@
       </article>`;
     }
 
-    /* Cartão comum, como num portal: foto, tema e título. O resumo e o link ficam no leitor,
-       que abre com um clique em qualquer parte do cartão. */
+    /* Cartão comum, como num portal: foto, tema e título. Um clique em qualquer parte do
+       cartão vai direto para a notícia. */
     return `
       <article class="cartao cartao--link revelar" data-categoria="${n.categoria}" data-id="${n.id}">
         <div class="cartao__midia${conter}"${fundo}>
@@ -457,7 +465,7 @@
         </div>
         <div class="cartao__corpo">
           <span class="etiqueta">${n.categoria}</span>
-          <h3 class="cartao__titulo"><a class="cartao__abrir" href="#noticia-${n.id}">${n.titulo}</a></h3>
+          <h3 class="cartao__titulo"><a class="cartao__abrir" href="${destino.href}"${destino.attrs}>${n.titulo}</a></h3>
           ${n.nota ? `<span class="cartao__nota">${n.nota}</span>` : ''}
         </div>
       </article>`;
@@ -569,161 +577,64 @@
       botao.textContent = aberto ? 'Mostrar menos' : 'Continuar lendo';
     });
 
-    iniciarLeitor(lista);
     observarRevelacao();
   }
 
   /* =======================================================================
-     LEITOR DE NOTÍCIAS
-     Um clique em qualquer notícia abre a leitura completa: foto inteira, tema, data, resumo
-     e o botão do link. Setas (botões, teclado ← →, ou deslizar o dedo) passam para a
-     anterior ou a próxima, na ordem da grade e respeitando o filtro de tema. Cada notícia
-     tem endereço próprio (#noticia-id), que pode ser compartilhado.
+     PÁGINA DA NOTÍCIA (noticia.html?id=...)
+     Para notícias sem link próprio: foto, data, texto completo e, embaixo, a notícia
+     mais recente e a mais antiga. Também é o endereço para compartilhar uma notícia.
      ======================================================================= */
-  function iniciarLeitor(lista) {
-    const porId = {};
-    DLC1.noticias.forEach((n) => { porId[n.id] = n; });
+  function montarPaginaNoticia() {
+    const alvo = $('#noticia');
+    if (!alvo) return;
+    const id = new URLSearchParams(location.search).get('id') || '';
+    const n = DLC1.noticias.find((x) => x.id === id);
+    const titulo = $('#noticia-titulo');
 
-    document.body.insertAdjacentHTML('beforeend', `
-      <dialog class="leitor" id="leitor" aria-labelledby="leitor-titulo">
-        <div class="leitor__topo">
-          <span class="leitor__posicao" aria-live="polite"></span>
-          <div class="leitor__controles">
-            <button class="botao-icone leitor__ant" type="button" aria-label="Notícia anterior">${ICONES.seta}</button>
-            <button class="botao-icone leitor__prox" type="button" aria-label="Próxima notícia">${ICONES.seta}</button>
-            <button class="botao-icone leitor__fechar" type="button" aria-label="Fechar">${ICONES.fechar}</button>
-          </div>
+    if (!n) {
+      titulo.textContent = 'Notícia não encontrada';
+      alvo.innerHTML = `
+        <p class="noticia__texto">O endereço pode ter mudado ou a notícia saiu da linha do tempo.</p>
+        <div class="noticia__acoes"><a class="botao botao--primario" href="index.html#noticias">Ver todas as notícias</a></div>`;
+      return;
+    }
+
+    document.title = `${n.titulo} | DLC-1`;
+    $('#noticia-tema').textContent = n.categoria;
+    titulo.textContent = n.titulo;
+
+    /* botão de ação: o link da notícia ou, num anúncio, o site do patrocinador */
+    const link = n.url
+      ? { url: n.url, rotulo: n.rotuloLink || 'Saiba mais' }
+      : n.anuncio ? { url: n.anuncio.url, rotulo: n.anuncio.rotulo || 'Conhecer' } : null;
+    const externo = link && /^https?:/.test(link.url) ? ' target="_blank" rel="noopener"' : '';
+
+    alvo.innerHTML = `
+      <figure class="noticia__midia${n.ajuste === 'conter' ? ' noticia__midia--conter' : ''}"${n.fundo ? ` style="background:${n.fundo}"` : ''}>
+        <img src="${n.imagem}" alt="${n.titulo}" decoding="async">
+      </figure>
+      ${n.nota ? `<p class="noticia__data">${n.nota}</p>` : ''}
+      <p class="noticia__texto">${n.resumo}</p>
+      ${link ? `<div class="noticia__acoes"><a class="botao botao--primario botao--com-icone" href="${link.url}"${externo}>${link.rotulo} <span class="botao__icone">${ICONES.seta}</span></a></div>` : ''}`;
+
+    /* vizinhas na linha do tempo (anúncios fora); dados.js vem da mais recente para a mais antiga */
+    const seq = DLC1.noticias.filter((x) => !x.anuncio);
+    const k = seq.indexOf(n);
+    const recente = k > 0 ? seq[k - 1] : null;
+    const antiga = k >= 0 && k < seq.length - 1 ? seq[k + 1] : null;
+    const item = (x, rotulo, classe) => (x
+      ? `<a class="noticia-nav__item ${classe}" href="noticia.html?id=${encodeURIComponent(x.id)}"><span>${rotulo}</span><b>${x.titulo}</b></a>`
+      : '<span aria-hidden="true"></span>');
+    const nav = $('#noticia-nav');
+    if (nav) {
+      nav.innerHTML = `
+        <div class="noticia-nav__grade">
+          ${item(recente, 'Notícia mais recente', 'noticia-nav__item--recente')}
+          ${item(antiga, 'Notícia mais antiga', 'noticia-nav__item--antiga')}
         </div>
-        <div class="leitor__rolagem">
-          <figure class="leitor__midia"><img alt="" decoding="async"></figure>
-          <div class="leitor__corpo">
-            <div class="leitor__meta"><span class="etiqueta"></span><span class="leitor__nota"></span></div>
-            <h2 class="leitor__titulo" id="leitor-titulo"></h2>
-            <p class="leitor__texto"></p>
-            <div class="leitor__acoes"></div>
-          </div>
-        </div>
-      </dialog>`);
-
-    const d = $('#leitor');
-    const midia = $('.leitor__midia', d);
-    const img = $('img', midia);
-    const rolagem = $('.leitor__rolagem', d);
-    const ant = $('.leitor__ant', d);
-    const prox = $('.leitor__prox', d);
-    const nativo = typeof d.showModal === 'function';
-    const aberto = () => (nativo ? d.open : d.hasAttribute('open'));
-    let sequencia = [];
-    let atual = '';
-    let origem = null;
-    let fechando = false;
-
-    /* ordem da grade, só as notícias visíveis no filtro atual (anúncio fica de fora) */
-    const montarSequencia = () => {
-      sequencia = $$('.cartao[data-id]', lista)
-        .filter((c) => !c.hidden && !c.hasAttribute('data-anuncio'))
-        .map((c) => c.dataset.id);
-    };
-
-    function mostrar(id) {
-      const n = porId[id];
-      if (!n) return;
-      atual = id;
-      const pos = sequencia.indexOf(id);
-      img.src = n.imagem;
-      img.alt = n.titulo;
-      midia.style.background = n.fundo || '';
-      midia.classList.toggle('leitor__midia--conter', n.ajuste === 'conter');
-      $('.etiqueta', d).textContent = n.categoria;
-      $('.leitor__nota', d).textContent = n.nota || '';
-      $('.leitor__titulo', d).textContent = n.titulo;
-      $('.leitor__texto', d).textContent = n.resumo;
-      const externo = n.url && /^https?:/.test(n.url);
-      $('.leitor__acoes', d).innerHTML = n.url
-        ? `<a class="botao botao--primario botao--com-icone" href="${n.url}"${externo ? ' target="_blank" rel="noopener"' : ''}>${n.rotuloLink || 'Saiba mais'} <span class="botao__icone">${ICONES.seta}</span></a>`
-        : '';
-      $('.leitor__posicao', d).textContent = pos >= 0 ? `${pos + 1} de ${sequencia.length}` : '';
-      ant.disabled = pos <= 0;
-      prox.disabled = pos < 0 || pos >= sequencia.length - 1;
-      rolagem.scrollTop = 0;
-      try { history.replaceState(null, '', '#noticia-' + id); } catch (e) { /* file:// */ }
+        <div class="acoes-centro"><a class="link-seta" href="index.html#noticias">Ver todas as notícias ${ICONES.seta}</a></div>`;
     }
-
-    function abrir(id, gatilho) {
-      montarSequencia();
-      origem = gatilho || null;
-      mostrar(id);
-      if (aberto()) return;
-      fechando = false;
-      d.classList.remove('is-fechando');
-      if (nativo) d.showModal();
-      else {
-        d.style.cssText = 'position:fixed;z-index:300;top:50%;left:50%;transform:translate(-50%,-50%);margin:0';
-        d.setAttribute('open', '');
-        document.body.style.overflow = 'hidden';
-      }
-      $('.leitor__fechar', d).focus();
-    }
-
-    function concluirFechamento() {
-      if (!fechando) return;
-      fechando = false;
-      d.classList.remove('is-fechando');
-      if (nativo) d.close();
-      else { d.removeAttribute('open'); document.body.style.overflow = ''; }
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ }
-      /* o foco volta para a notícia em que o leitor parou */
-      const cartao = lista.querySelector(`.cartao[data-id="${atual}"] .cartao__abrir`) || origem;
-      if (cartao) cartao.focus({ preventScroll: false });
-    }
-
-    function fechar() {
-      if (!aberto() || fechando) return;
-      fechando = true;
-      if (menosMovimento.matches || !nativo) { concluirFechamento(); return; }
-      d.classList.add('is-fechando');
-      d.addEventListener('animationend', concluirFechamento, { once: true });
-      setTimeout(concluirFechamento, 220);
-    }
-
-    const passo = (delta) => {
-      const pos = sequencia.indexOf(atual) + delta;
-      if (pos >= 0 && pos < sequencia.length) mostrar(sequencia[pos]);
-    };
-
-    lista.addEventListener('click', (e) => {
-      const link = e.target.closest('.cartao__abrir');
-      if (!link) return;
-      e.preventDefault();
-      abrir(link.closest('.cartao').dataset.id, link);
-    });
-    ant.addEventListener('click', () => passo(-1));
-    prox.addEventListener('click', () => passo(1));
-    $('.leitor__fechar', d).addEventListener('click', fechar);
-    d.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); });
-    d.addEventListener('click', (e) => { if (e.target === d) fechar(); });
-    d.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); passo(-1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); passo(1); }
-      if (e.key === 'Escape' && !nativo) fechar();
-    });
-
-    /* deslizar o dedo para os lados troca de notícia (gesto claramente horizontal) */
-    let toqueX = 0;
-    let toqueY = 0;
-    rolagem.addEventListener('touchstart', (e) => {
-      toqueX = e.touches[0].clientX;
-      toqueY = e.touches[0].clientY;
-    }, { passive: true });
-    rolagem.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - toqueX;
-      const dy = e.changedTouches[0].clientY - toqueY;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) passo(dx < 0 ? 1 : -1);
-    }, { passive: true });
-
-    /* endereço compartilhado (#noticia-id) abre direto a notícia */
-    const alvo = location.hash.replace(/^#noticia-/, '');
-    if (location.hash.indexOf('#noticia-') === 0 && porId[alvo]) abrir(alvo);
   }
 
   /* =======================================================================
@@ -1008,6 +919,10 @@
      INICIALIZAÇÃO
      ======================================================================= */
   function iniciar() {
+    if (location.hash.indexOf('#noticia-') === 0 && document.getElementById('lista-noticias')) {
+      location.replace('noticia.html?id=' + encodeURIComponent(location.hash.slice(9)));
+      return;
+    }
     montarCabecalho();
     montarRodape();
     montarNoticias();
@@ -1017,6 +932,7 @@
     montarFaixaCausas();
     montarApoiadores();
     montarPauta();
+    montarPaginaNoticia();
     montarIndice();
     preencherDinamicos();
     iniciarRolagem();

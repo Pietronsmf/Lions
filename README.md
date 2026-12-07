@@ -56,6 +56,7 @@ Lions/
 ├── clube-vozes-da-polio.html    │
 ├── clube-sernambetiba.html      │
 ├── clube-taquara.html           ┘
+├── noticia.html            Página de uma notícia (noticia.html?id=...), montada por site.js
 ├── 404.html                Página de erro com a marca
 ├── .htaccess               Redirecionamentos 301 do site antigo (Apache) e cache
 ├── _redirects              Os mesmos redirecionamentos para Netlify/Cloudflare
@@ -193,11 +194,11 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   cima ficaria ilegível. As demais notícias seguem na ordem de `dados.js`.
 - **Blocos de notícia**, como num portal: foto, tema e título, sem o resumo na grade.
   No celular, linhas compactas com miniatura à esquerda.
-- **Leitor**: um clique em qualquer notícia (bloco ou vitrine) abre a leitura completa,
-  com foto inteira, tema, data, resumo e o botão do link. As setas (botões, teclado ← →
-  ou deslizar o dedo) passam para a anterior ou a próxima, respeitando o tema escolhido.
-  Esc ou o X fecham. Cada notícia tem endereço próprio, por exemplo
-  `index.html#noticia-colepe`, que abre o leitor direto: bom para mandar no WhatsApp.
+- **Clique vai direto para a notícia**: se ela tem `url` (vídeo, página do clube, site
+  externo), o clique leva para lá; se não tem, abre a página própria da notícia,
+  `noticia.html?id=<id>`, com foto, data, texto completo e as notícias vizinhas (mais
+  recente e mais antiga). Esse endereço serve para compartilhar no WhatsApp. Links antigos
+  no formato `index.html#noticia-<id>` levam à mesma página.
 - **Na home** aparecem as 10 primeiras; o botão "Ver todas as notícias" revela o resto.
   Escolher um tema também mostra todas daquele tema. (O número 10 aparece em dois lugares:
   `LIMITE` em `site.js` e a regra `nth-child(n+11)` em `estilo.css`.)
@@ -253,7 +254,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261208b`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261209`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.
