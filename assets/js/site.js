@@ -15,6 +15,8 @@
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
   const FAIXA_ACENTOS = new RegExp('[\\u0300-\\u036f]', 'g');
   const semAcento = (t) => (t || '').normalize('NFD').replace(FAIXA_ACENTOS, '').toLowerCase();
+  /* "Câncer Infantil" -> "cancer-infantil": âncora de cada causa em causas.html */
+  const slugCausa = (nome) => semAcento(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   function guardar(chave, valor) {
     try { localStorage.setItem(chave, valor); } catch (e) { /* modo privado */ }
@@ -754,7 +756,7 @@
     const lista = $('#lista-causas');
     if (!lista) return;
     lista.innerHTML = DLC1.causas.map((c) => `
-      <article class="pilar revelar">
+      <article class="pilar revelar" id="${slugCausa(c.nome)}">
         <span class="pilar__icone" aria-hidden="true">${ICONES[c.icone] || ICONES.estrela}</span>
         <h3>${c.nome}</h3>
         <p>${c.texto}</p>
@@ -762,14 +764,16 @@
     observarRevelacao();
   }
 
-  /* Faixa compacta das oito causas, na seção azul da home */
+  /* Faixa das oito causas, na seção azul da home: cada uma leva ao seu trecho em causas.html */
   function montarFaixaCausas() {
     const lista = $('#faixa-causas');
     if (!lista) return;
     lista.innerHTML = DLC1.causas.map((c) => `
-      <li class="causa-mini">
-        <span class="causa-mini__icone" aria-hidden="true">${ICONES[c.icone] || ICONES.estrela}</span>
-        ${c.nome}
+      <li>
+        <a class="causa-mini" href="causas.html#${slugCausa(c.nome)}">
+          <span class="causa-mini__icone" aria-hidden="true">${ICONES[c.icone] || ICONES.estrela}</span>
+          <span class="causa-mini__nome">${c.nome}</span>
+        </a>
       </li>`).join('');
   }
 
@@ -779,14 +783,21 @@
   function montarApoiadores() {
     const lista = $('#lista-apoiadores');
     if (!lista) return;
-    lista.innerHTML = DLC1.apoiadores.map((a) => {
+    /* Faixa contínua de patrocinadores: a lista vai duas vezes, lado a lado, e as duas
+       deslizam juntas; quando a primeira sai inteira, a segunda está no lugar dela e o laço
+       fecha sem salto. A cópia é só visual: fica oculta para leitores de tela e fora do Tab.
+       Com "reduzir movimento" a faixa para e vira uma grade (ver o CSS). */
+    const itens = (copia) => DLC1.apoiadores.map((a) => {
       /* `fundo` casa a cor do bloco com a da arte, evitando tarjas brancas */
       const fundo = a.fundo ? ` style="background:${a.fundo}"` : '';
       return `
-      <a class="apoiador" href="${a.url}" target="_blank" rel="noopener" title="${a.nome}">
-        <img src="${a.imagem}" alt="${a.nome}"${fundo} loading="lazy" decoding="async">
-      </a>`;
+        <li><a class="apoiador" href="${a.url}" target="_blank" rel="noopener" title="${a.nome}"${copia ? ' tabindex="-1"' : ''}>
+          <img src="${a.imagem}" alt="${copia ? '' : a.nome}"${fundo} loading="lazy" decoding="async">
+        </a></li>`;
     }).join('');
+    lista.innerHTML = `
+      <ul class="apoiadores__trilho">${itens(false)}</ul>
+      <ul class="apoiadores__trilho" aria-hidden="true">${itens(true)}</ul>`;
   }
 
   /* =======================================================================

@@ -41,7 +41,7 @@ button,.botao,.chip,.botao-icone,.botao-contato,.acordeao__gatilho,.atalho,.volt
 input,select,textarea{font-size:max(1rem,16px)}
 
 :focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:6px}
-:where(.hero,.hero-pagina,.secao--escura,.chamada,.destaque-citacao,.rodape,.dialogo-contato__topo) :focus-visible{
+:where(.hero,.hero-pagina,.secao--escura,.chamada,.rodape,.dialogo-contato__topo) :focus-visible{
   outline-color:var(--lions-gold);
 }
 
@@ -195,10 +195,6 @@ strong{font-weight:700;color:var(--ink)}
 .secao{padding-block:var(--secao)}
 .secao--compacta{padding-block:var(--secao-compacta)}
 .secao--alt{background:var(--bg-alt)}
-/* Emenda duas seções seguidas de mesmo fundo (editorial + chamada na home): sem isso as
-   duas folgas se somavam e os blocos ficavam a mais de 200px um do outro */
-.secao--emenda{padding-bottom:clamp(1.75rem,1.4rem + 1.2vw,2.5rem)}
-.secao--emenda + .secao{padding-top:0}
 
 .cabecalho-secao{max-width:64ch;margin-bottom:clamp(1.75rem,1.4rem + 1.4vw,2.6rem)}
 .cabecalho-secao--centro{margin-inline:auto;text-align:center}
@@ -736,21 +732,41 @@ a.pilar:active{transform:scale(.985)}
 .numero-grande + h3{margin-top:.65rem}
 .secao--escura .numero-grande{color:var(--lions-gold)}
 
-/* ---------- 17. Faixa das causas na home ---------- */
-.faixa-causas{
-  list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;
-  max-width:980px;margin:0 auto 2.25rem;
-}
+/* ---------- 17. Causas na home ----------
+   Texto e botão à esquerda; à direita, as oito causas como atalhos para o trecho de cada
+   uma em causas.html. Lado a lado, o título deixa de disputar com a lista. */
+.causas-home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,1rem + 3.5vw,4.5rem);align-items:center}
+.causas-home .cabecalho-secao{margin-bottom:1.8rem}
+.faixa-causas{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:0}
 .causa-mini{
-  display:flex;align-items:center;gap:.7rem;padding:.8rem .9rem;border-radius:var(--r);
+  display:flex;align-items:center;gap:.85rem;min-height:66px;padding:.85rem 1rem;border-radius:var(--r);
   background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
-  color:#fff;font-weight:700;font-size:.9rem;line-height:1.25;
+  color:#fff;font-weight:700;font-size:.98rem;line-height:1.25;
+  transition:background-color var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out),transform var(--t-press) var(--ease-out);
 }
+.causa-mini:active{transform:scale(.98)}
 .causa-mini__icone{
-  width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;flex-shrink:0;
+  width:40px;height:40px;border-radius:var(--r-sm);display:grid;place-items:center;flex-shrink:0;
   background:var(--lions-gold);color:var(--lions-blue-900);
+  transition:transform var(--t-ui) var(--ease-out);
 }
-.causa-mini__icone svg{width:20px;height:20px}
+.causa-mini__icone svg{width:22px;height:22px}
+.causa-mini__nome{flex:1}
+/* a seta aparece em cada causa: diz que é clicável sem precisar de texto */
+.causa-mini::after{
+  content:"";width:18px;height:18px;flex-shrink:0;opacity:.55;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:opacity var(--t-ui) var(--ease-out),transform var(--t-ui) var(--ease-out);
+}
+/* celular: ícone em cima do nome, sem a seta; duas colunas cabem sem o nome quebrar em 3 linhas */
+@media (max-width:560px){
+  .causa-mini{flex-direction:column;align-items:flex-start;gap:.6rem;min-height:0;padding:.9rem}
+  .causa-mini::after{display:none}
+  .causa-mini__icone{width:36px;height:36px}
+}
+/* âncoras das causas em causas.html não ficam escondidas sob o cabeçalho fixo */
+.pilar[id]{scroll-margin-top:calc(var(--header-h) + 1.5rem)}
 
 /* ---------- 18. Prosa (páginas de leitura longa) ---------- */
 .prosa{font-family:var(--font-body);font-size:1.06rem;line-height:1.72;color:var(--ink-2);max-width:68ch}
@@ -776,21 +792,25 @@ a.pilar:active{transform:scale(.985)}
   margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid var(--line);
 }
 
-.destaque-citacao{
-  color:#fff;border-radius:var(--r-xl);padding:clamp(1.8rem,1.2rem + 2.6vw,3rem);
-  position:relative;isolation:isolate;overflow:hidden;
-  background:
-    var(--raios) no-repeat right -120px bottom -135px / 250px 250px,
-    radial-gradient(620px 360px at 65% 45%,var(--lions-blue-400) 0%,transparent 66%),
-    linear-gradient(140deg,var(--lions-blue-900),var(--lions-blue));
+/* Editorial e convite lado a lado: a citação em cartão claro (a voz do portal) e o
+   convite em azul (a ação). No celular, um embaixo do outro. */
+.fechamento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,.7rem + 1vw,1.5rem);align-items:stretch}
+.citacao{
+  margin:0;display:flex;flex-direction:column;gap:1.3rem;
+  padding:clamp(1.8rem,1.2rem + 2.4vw,3rem);border-radius:var(--r-xl);
+  background:var(--surface);box-shadow:0 0 0 1px var(--line),var(--shadow);
 }
-.destaque-citacao::before{
-  content:"\201C";position:absolute;right:1.4rem;top:-1.6rem;z-index:-1;font-family:var(--font-body);
-  font-size:11rem;color:rgba(249,201,17,.2);line-height:1;
+.citacao::before{
+  content:"“";display:block;height:2.6rem;font-size:6.5rem;line-height:.9;font-weight:700;
+  color:var(--lions-gold);font-family:Georgia,'Times New Roman',serif;
 }
-.destaque-citacao p{font-family:var(--font-display);font-size:var(--fs-lg);font-weight:500;line-height:1.42;color:#fff;letter-spacing:-.015em}
-.destaque-citacao cite{display:block;margin-top:1.2rem;font-style:normal;font-size:var(--fs-sm);
-  color:var(--ouro-sobre-azul);font-weight:700}
+.citacao blockquote p{font-size:var(--fs-lg);font-weight:500;line-height:1.45;letter-spacing:-.015em;color:var(--ink)}
+.citacao figcaption{font-size:.92rem;color:var(--ink-3);line-height:1.45}
+.citacao figcaption b{display:block;font-size:1rem;color:var(--ink)}
+.citacao .link-seta{margin-top:auto}
+.fechamento .chamada{display:flex;flex-direction:column;justify-content:center}
+.fechamento .chamada h2{font-size:var(--fs-xl);max-width:22ch}
+.fechamento .chamada .grupo-botoes{margin-top:auto}
 
 /* Índice lateral */
 .layout-artigo{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(2rem,1rem + 3vw,3.5rem);align-items:start}
@@ -898,14 +918,30 @@ a.pilar:active{transform:scale(.985)}
 .acordeao__conteudo{padding:0 1.3rem 1.4rem;color:var(--ink-2);font-family:var(--font-body);font-size:.96rem;line-height:1.72}
 .acordeao__conteudo>*+*{margin-top:.8rem}
 
-/* ---------- 21. Apoiadores ---------- */
-/* flex centralizado: com qualquer quantidade, a última linha fica no meio, sem logo órfão à esquerda */
-.apoiadores{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+/* ---------- 21. Apoiadores: faixa contínua ----------
+   Os logos deslizam devagar da direita para a esquerda, com as bordas esmaecidas. Param
+   quando o mouse ou o foco do teclado estão sobre a faixa, para dar tempo de clicar.
+   Com "reduzir movimento" a faixa fica parada, como uma grade centralizada. */
+.apoiadores{
+  display:flex;overflow:hidden;padding-block:.45rem;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.apoiadores__trilho{
+  list-style:none;display:flex;flex:0 0 auto;gap:1rem;margin:0;padding:0 1rem 0 0;
+  animation:desfilar 38s linear infinite;
+}
+@keyframes desfilar{to{transform:translateX(-100%)}}
+.apoiadores:hover .apoiadores__trilho,.apoiadores:focus-within .apoiadores__trilho{animation-play-state:paused}
 .apoiador{
-  flex:1 1 190px;max-width:232px;
-  display:block;padding:.55rem;background:var(--surface);border-radius:var(--r-lg);
+  display:block;width:228px;padding:.55rem;background:var(--surface);border-radius:var(--r-lg);
   box-shadow:0 0 0 1px var(--line);
   transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);
+}
+@media (prefers-reduced-motion:reduce){
+  .apoiadores{-webkit-mask-image:none;mask-image:none}
+  .apoiadores__trilho{animation:none;flex:1 1 auto;flex-wrap:wrap;justify-content:center;padding:0}
+  .apoiadores__trilho[aria-hidden]{display:none}
 }
 .apoiador:active{transform:scale(.98)}
 .apoiador img{width:100%;border-radius:calc(var(--r-lg) - .55rem);aspect-ratio:16/9;object-fit:contain;background:#fff}
@@ -1041,6 +1077,9 @@ a.pilar:active{transform:scale(.985)}
   .governador:hover{box-shadow:0 0 0 1px var(--brand),var(--shadow-sm)}
   .governador--atual:hover{box-shadow:0 0 0 1.5px var(--lions-gold),var(--shadow)}
   .apoiador:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--brand),var(--shadow)}
+  .causa-mini:hover{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(249,201,17,.55)}
+  .causa-mini:hover .causa-mini__icone{transform:scale(1.06)}
+  .causa-mini:hover::after{opacity:1;transform:translateX(3px)}
 
   .rodape a:hover{color:var(--lions-gold)}
   .rodape__logo:hover{transform:translateY(-2px)}
@@ -1068,9 +1107,9 @@ a.pilar:active{transform:scale(.985)}
     background-position:left -104px top -108px,right -100px bottom -106px,0 0,0 0}
   .chamada{background-size:165px 165px,185px 185px,auto,auto;
     background-position:right -80px top -84px,right -88px bottom -94px,0 0,0 0}
-  .destaque-citacao{background-size:165px 165px,auto,auto;
-    background-position:right -80px bottom -86px,0 0,0 0}
-  .faixa-causas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* causas e fechamento empilham: texto em cima, lista/convite embaixo */
+  .causas-home{grid-template-columns:minmax(0,1fr)}
+  .fechamento{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:1340px){
   .botao-contato{padding:0;width:42px;justify-content:center}
@@ -1104,8 +1143,8 @@ a.pilar:active{transform:scale(.985)}
   .pauta__acoes,.pauta__acoes .botao{width:100%}
   .grupo-botoes .botao{flex:1 1 100%}
   .grupo-botoes .link-seta{flex:1 1 100%;justify-content:center}
-  .apoiadores{gap:.6rem}
-  .apoiador{flex:0 0 calc(50% - .3rem);max-width:none}
+  .apoiador{width:182px}
+  .apoiadores__trilho{gap:.75rem;padding-right:.75rem}
   .container,.container-estreito{width:min(100% - 2rem,var(--container))}
   .destaque{grid-template-columns:minmax(0,1fr)}
   /* min-height junto de aspect-ratio derivava a largura e estourava a coluna */
@@ -1192,9 +1231,9 @@ a.pilar:active{transform:scale(.985)}
 @media print{
   .cabecalho,.dialogo-contato,.rodape,.voltar-topo,.painel-ferramentas,.gaveta,.barra-progresso,.indice{display:none!important}
   body{background:#fff;color:#000;font-size:11pt}
-  .hero,.hero-pagina,.secao--escura,.chamada,.destaque-citacao{background:#fff!important;color:#000!important}
+  .hero,.hero-pagina,.secao--escura,.chamada{background:#fff!important;color:#000!important}
   .hero::before,.hero-pagina::before,.secao--escura::before,.chamada::before{display:none}
-  :where(.hero,.hero-pagina,.chamada,.secao--escura) :where(h1,h2,h3,p),.destaque-citacao p{color:#000!important}
+  :where(.hero,.hero-pagina,.chamada,.secao--escura) :where(h1,h2,h3,p){color:#000!important}
   .revelar{opacity:1!important;transform:none!important}
   a{text-decoration:underline}
   .cartao,.pilar,.clube,.governador{break-inside:avoid;box-shadow:none;border:1px solid #ccc}

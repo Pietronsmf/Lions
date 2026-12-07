@@ -218,6 +218,18 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   }
   ```
 
+### Fim da home
+
+- **Patrocinadores** ("Quem caminha ao nosso lado"): faixa contínua, com os logos deslizando
+  devagar e as bordas esmaecidas. Para quando o mouse ou o foco do teclado estão sobre ela.
+  Com "reduzir movimento" ligado no aparelho, fica parada como uma grade centralizada.
+  Basta incluir o apoiador em `apoiadores`, no `dados.js`.
+- **Causas globais**: texto e botão à esquerda, as oito causas à direita. Cada causa é um
+  atalho para o seu trecho em `causas.html` (por exemplo `causas.html#meio-ambiente`). No
+  celular, ícone em cima do nome, em duas colunas.
+- **Editorial e convite lado a lado**: a citação num cartão claro, com aspas douradas, e o
+  convite "Existe, sim, gente…" no cartão azul. No celular, um embaixo do outro.
+
 ## Versão mobile
 
 Testado de 320px a 1600px, em todas as páginas, sem rolagem horizontal.
@@ -254,7 +266,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261209`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261210`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.
