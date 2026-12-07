@@ -601,6 +601,9 @@ a.contato-item:active{transform:scale(.985)}
   .cartao--destaque .cartao__midia{flex:0 0 56%;aspect-ratio:auto;min-height:340px}
   .cartao--destaque .cartao__corpo{padding:1.9rem 2rem;justify-content:center}
   .cartao--destaque .cartao__texto{flex:0 1 auto}
+  /* na manchete o bloco de texto fica centrado; o rodapé acompanha o texto em vez de
+     descer até o pé do cartão e abrir um vão */
+  .cartao--destaque .cartao__rodape{margin-top:.6rem}
 }
 
 /* Etiqueta: rótulo de categoria, retangular para não competir com os botões */
