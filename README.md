@@ -191,15 +191,18 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   vitrine: as duas próximas notícias que têm foto e link, com o título branco sobre a foto.
   Artes com texto (`ajuste: 'conter'`) e anúncios não entram na vitrine, porque o título por
   cima ficaria ilegível. As demais notícias seguem na ordem de `dados.js`.
-- **Na home** aparecem a manchete e as 6 seguintes; o botão "Ver todas as notícias" revela
-  o resto. Escolher um tema também mostra todas as notícias daquele tema.
-- **Resumos** ficam em até 4 linhas. "Continuar lendo" só aparece quando o texto foi de
-  fato cortado, e abre o resumo no próprio cartão.
-- **Cartão com link** (`url`) é inteiro clicável e reage ao mouse; cartão sem link não
-  reage, porque não leva a lugar nenhum.
-- **No celular** cada notícia vira uma linha compacta: miniatura quadrada à esquerda (a
-  foto preenche o quadrado, mesmo nas artes marcadas com `ajuste: 'conter'`) e texto à
-  direita. A manchete continua grande.
+- **Blocos de notícia**, como num portal: foto, tema e título, sem o resumo na grade.
+  No celular, linhas compactas com miniatura à esquerda.
+- **Leitor**: um clique em qualquer notícia (bloco ou vitrine) abre a leitura completa,
+  com foto inteira, tema, data, resumo e o botão do link. As setas (botões, teclado ← →
+  ou deslizar o dedo) passam para a anterior ou a próxima, respeitando o tema escolhido.
+  Esc ou o X fecham. Cada notícia tem endereço próprio, por exemplo
+  `index.html#noticia-colepe`, que abre o leitor direto: bom para mandar no WhatsApp.
+- **Na home** aparecem as 10 primeiras; o botão "Ver todas as notícias" revela o resto.
+  Escolher um tema também mostra todas daquele tema. (O número 10 aparece em dois lugares:
+  `LIMITE` em `site.js` e a regra `nth-child(n+11)` em `estilo.css`.)
+- **Manchete e anúncio** mostram o resumo no próprio cartão, com "Continuar lendo" quando
+  o texto é cortado.
 - **Fotos** aparecem com as cores reais, sem véu por cima.
 - **Anúncio de patrocinador**: uma notícia com o campo `anuncio` vira uma faixa compacta, com
   selo "Patrocinador", tom dourado e a marca com botão para o site do patrocinador:
@@ -250,7 +253,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261208`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261208b`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.

@@ -542,11 +542,16 @@ a.contato-item:active{transform:scale(.985)}
   transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);
 }
 .cartao--link:has(a:active){transform:scale(.99)}
-.cartao--link:has(.cartao__link:focus-visible){outline:3px solid var(--foco);outline-offset:3px}
+.cartao--link:has(.cartao__link:focus-visible),.cartao--link:has(.cartao__abrir:focus-visible){outline:3px solid var(--foco);outline-offset:3px}
+/* o título abre o leitor; o ::after estende o clique ao cartão inteiro */
+.cartao__abrir{color:inherit;border-radius:4px}
+.cartao__abrir:focus-visible{outline:none}
+.cartao__abrir::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+.cartao__corpo > .cartao__nota{margin-top:auto;padding-top:.2rem}
 .cartao__midia{position:relative;overflow:hidden;background:var(--surface-2);aspect-ratio:16/10}
 .cartao__midia img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
 .cartao__corpo{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.25rem 1.35rem 1.3rem;flex:1}
-.cartao__titulo{font-size:1.14rem;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
+.cartao__titulo{font-size:1.18rem;line-height:1.26;letter-spacing:-.02em;text-wrap:balance}
 /* resumo limitado a 4 linhas; "Continuar lendo" abre o resto no próprio cartão */
 .cartao__texto{
   color:var(--ink-2);font-size:1rem;line-height:1.6;
@@ -568,13 +573,14 @@ a.contato-item:active{transform:scale(.985)}
   transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);
 }
 .cartao__nota{font-size:.84rem;color:var(--ink-3)}
-/* "Ver todas as notícias": a home mostra a manchete e as 6 seguintes */
+/* "Ver todas as notícias": a home mostra as 10 primeiras */
 .mais-noticias{display:flex;justify-content:center;margin-top:clamp(1.25rem,1rem + 1vw,1.75rem)}
 .mais-noticias__total{
   display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .45em;margin-left:.15rem;
   border-radius:999px;background:var(--surface-2);color:var(--ink-2);font-size:.8rem;font-weight:700;
 }
-#lista-noticias.is-recolhida > .cartao:nth-child(n+8){display:none}
+/* mantenha em sincronia com LIMITE em site.js (10 notícias visíveis: n+11 em diante some) */
+#lista-noticias.is-recolhida > .cartao:nth-child(n+11){display:none}
 /* Arte com texto (banner, logo): aparece inteira; o `fundo` de dados.js pinta as sobras
    com a cor da própria arte */
 .cartao__midia--conter img{object-fit:contain}
@@ -645,13 +651,46 @@ a.contato-item:active{transform:scale(.985)}
   font-size:clamp(1.3rem,1.05rem + .9vw,1.7rem);line-height:1.15;letter-spacing:-.02em;
   color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4);text-wrap:balance;
 }
-.cartao--vitrine .cartao__link{display:inline;color:inherit;font-size:inherit;font-weight:inherit;border-radius:4px}
+.cartao--vitrine .cartao__abrir{color:#fff}
 
 @media (min-width:1024px){
   /* manchete ocupa duas colunas e duas linhas; a vitrine preenche a terceira coluna */
   .cartao--destaque{grid-column:1 / span 2;grid-row:span 2;min-height:600px}
   .cartao--vitrine{min-height:0}
 }
+
+/* ---------- Leitor de notícias ----------
+   Abre por cima da página: barra com "3 de 21" e as setas, foto inteira, tema, data,
+   resumo completo e o botão do link. No celular sobe de baixo, como uma folha. */
+.leitor{
+  width:min(94vw,780px);max-width:none;max-height:min(92dvh,940px);padding:0;border:0;margin:auto;
+  border-radius:var(--r-xl);background:var(--surface);color:var(--ink);overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 90px -25px rgba(5,33,94,.55);
+}
+.leitor[open]{display:flex;flex-direction:column;animation:surgir var(--t-ui) var(--ease-out)}
+.leitor::backdrop{background:rgba(4,10,24,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.leitor[open]::backdrop{animation:esmaecer var(--t-ui) var(--ease-out)}
+.leitor.is-fechando{animation:sumir 150ms var(--ease-out) forwards}
+.leitor.is-fechando::backdrop{animation:esmaecer 150ms var(--ease-out) reverse forwards}
+.leitor__topo{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-shrink:0;
+  padding:.65rem .75rem .65rem 1.25rem;border-bottom:1px solid var(--line);
+}
+.leitor__posicao{font-size:.88rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.leitor__controles{display:flex;gap:.4rem}
+.leitor__ant svg{transform:rotate(180deg)}
+.leitor__controles button:disabled{opacity:.35;pointer-events:none}
+.leitor__rolagem{overflow-y:auto;overscroll-behavior:contain}
+.leitor__midia{margin:0;background:var(--surface-2);display:grid;place-items:center}
+.leitor__midia img{width:100%;max-height:min(56dvh,520px);object-fit:cover}
+.leitor__midia--conter img{object-fit:contain}
+.leitor__corpo{padding:clamp(1.25rem,1rem + 1.2vw,2rem) clamp(1.25rem,1rem + 1.4vw,2.2rem) clamp(1.5rem,1.2rem + 1.4vw,2.4rem)}
+.leitor__meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .85rem;margin-bottom:.85rem}
+.leitor__nota{font-size:.88rem;color:var(--ink-3)}
+.leitor__titulo{font-size:clamp(1.45rem,1.15rem + 1.2vw,2.05rem);line-height:1.14;letter-spacing:-.025em}
+.leitor__texto{margin-top:.95rem;font-size:1.1rem;line-height:1.7;color:var(--ink-2);max-width:64ch}
+.leitor__acoes{margin-top:1.5rem}
+.leitor__acoes:empty{display:none}
 
 /* Etiqueta: rótulo de categoria, retangular para não competir com os botões */
 .etiqueta{
@@ -999,7 +1038,7 @@ a.pilar:active{transform:scale(.985)}
   .cartao--destaque.cartao--link:hover .cartao__titulo{color:var(--lions-blue-700)}
   /* na vitrine o título segue branco; o retorno ao mouse é o sublinhado e a foto se aproximando */
   .cartao--vitrine:hover .cartao__titulo{color:#fff}
-  .cartao--vitrine:hover .cartao__link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+  .cartao--vitrine:hover .cartao__abrir{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
   .cartao__mais:hover{color:var(--ink)}
 
   a.pilar:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line-strong),var(--shadow)}
@@ -1104,6 +1143,9 @@ a.pilar:active{transform:scale(.985)}
   .cartao:not(.cartao--destaque):not(.cartao--vitrine) .etiqueta{padding:.2rem .5rem;font-size:.66rem}
   .mais-noticias .botao{width:100%}
   .cartao--vitrine{min-height:250px}
+  .leitor{width:100%;max-height:94dvh;margin:auto 0 0;border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .leitor__corpo{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom,0px))}
+  .leitor__acoes .botao{width:100%;justify-content:center}
   /* manchete no celular: resumo em até 6 linhas, com "Continuar lendo" */
   .cartao--destaque:not(.is-aberto) .cartao__texto{display:-webkit-box;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
   /* anúncio no celular: mesma linha compacta das notícias, com a marca e o botão embaixo */
