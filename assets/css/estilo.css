@@ -607,20 +607,50 @@ a.contato-item:active{transform:scale(.985)}
 .pauta p{color:var(--ink-2);font-size:.93rem;margin-top:.3rem;max-width:52ch}
 .pauta__acoes{display:flex;flex-wrap:wrap;gap:.6rem}
 
-/* Manchete: a primeira notícia ocupa a linha inteira. A área da imagem fica perto
-   de 2:1 para que banners com texto (comuns nas artes do Distrito) não sejam cortados. */
+/* ---------- Topo da linha do tempo, como na capa de um portal ----------
+   À esquerda, a manchete só de texto: o tema em cima e o título grande em azul centrado no
+   cartão. À direita, a vitrine: duas notícias empilhadas com o título branco sobre a foto.
+   Grade da lista: 3 colunas no computador, 2 no tablet, 1 no celular. */
+#lista-noticias{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){#lista-noticias{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){#lista-noticias{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 .cartao--destaque{grid-column:1 / -1;box-shadow:0 0 0 1px var(--line),var(--shadow)}
-.cartao--destaque .cartao__midia{aspect-ratio:2/1}
-.cartao--destaque .cartao__titulo{font-size:var(--fs-xl);line-height:1.16;letter-spacing:-.025em}
-.cartao--destaque .cartao__texto{font-size:1.04rem;max-width:62ch}
+.cartao--destaque .cartao__corpo{padding:clamp(1.5rem,1.1rem + 1.8vw,2.6rem);gap:.9rem}
+.cartao--destaque .cartao__titulo{
+  font-size:clamp(1.85rem,1.25rem + 2.3vw,3rem);line-height:1.06;letter-spacing:-.032em;
+  color:var(--brand);max-width:20ch;
+}
+.cartao--destaque .cartao__texto{font-size:1.08rem;max-width:60ch}
+/* tema em cima, título e resumo centrados no espaço que sobra (as duas margens automáticas
+   dividem a sobra igualmente acima e abaixo do bloco) */
+.cartao--destaque .etiqueta{margin-bottom:auto}
+.cartao--destaque .cartao__rodape{margin-top:.4rem;margin-bottom:auto}
+/* tema como texto simples, sem pílula, na manchete e na vitrine */
+.cartao--destaque .etiqueta,.cartao--vitrine .etiqueta{
+  background:none;padding:0;border-radius:0;text-transform:none;letter-spacing:0;
+  font-size:.98rem;font-weight:600;color:var(--ink-2);
+}
+
+.cartao--vitrine{min-height:290px;background:var(--lions-blue-900);box-shadow:none;color:#fff}
+.cartao--vitrine .cartao__midia{position:absolute;inset:0;aspect-ratio:auto;background:var(--lions-blue-900)}
+/* véu só onde há texto: escurece o alto (tema) e a base (título), deixa o meio da foto limpo */
+.cartao--vitrine .cartao__midia::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,12,34,.55) 0%,rgba(3,12,34,0) 30%,rgba(3,12,34,0) 42%,rgba(3,12,34,.88) 100%);
+}
+.cartao--vitrine .cartao__corpo{position:relative;justify-content:space-between;padding:1.3rem 1.5rem 1.4rem}
+.cartao--vitrine .etiqueta{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.cartao--vitrine .cartao__titulo{
+  font-size:clamp(1.3rem,1.05rem + .9vw,1.7rem);line-height:1.15;letter-spacing:-.02em;
+  color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4);text-wrap:balance;
+}
+.cartao--vitrine .cartao__link{display:inline;color:inherit;font-size:inherit;font-weight:inherit;border-radius:4px}
+
 @media (min-width:1024px){
-  .cartao--destaque{flex-direction:row}
-  .cartao--destaque .cartao__midia{flex:0 0 56%;aspect-ratio:auto;min-height:340px}
-  .cartao--destaque .cartao__corpo{padding:1.9rem 2rem;justify-content:center}
-  .cartao--destaque .cartao__texto{flex:0 1 auto}
-  /* na manchete o bloco de texto fica centrado; o rodapé acompanha o texto em vez de
-     descer até o pé do cartão e abrir um vão */
-  .cartao--destaque .cartao__rodape{margin-top:.6rem}
+  /* manchete ocupa duas colunas e duas linhas; a vitrine preenche a terceira coluna */
+  .cartao--destaque{grid-column:1 / span 2;grid-row:span 2;min-height:600px}
+  .cartao--vitrine{min-height:0}
 }
 
 /* Etiqueta: rótulo de categoria, retangular para não competir com os botões */
@@ -966,6 +996,10 @@ a.pilar:active{transform:scale(.985)}
   .cartao--link:hover .cartao__titulo{color:var(--brand)}
   .cartao--link:hover .cartao__link svg{transform:translateX(4px);box-shadow:0 5px 14px -4px rgba(249,201,17,.8)}
   .cartao--destaque.cartao--link:hover{transform:translateY(-2px)}
+  .cartao--destaque.cartao--link:hover .cartao__titulo{color:var(--lions-blue-700)}
+  /* na vitrine o título segue branco; o retorno ao mouse é o sublinhado e a foto se aproximando */
+  .cartao--vitrine:hover .cartao__titulo{color:#fff}
+  .cartao--vitrine:hover .cartao__link{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
   .cartao__mais:hover{color:var(--ink)}
 
   a.pilar:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line-strong),var(--shadow)}
@@ -1058,17 +1092,20 @@ a.pilar:active{transform:scale(.985)}
   .hero{background-size:0 0,245px 245px,auto,auto}
   /* linha do tempo no celular: cada notícia vira uma linha compacta, miniatura à
      esquerda e texto à direita, como num app de notícias; a manchete segue grande */
-  .cartao:not(.cartao--destaque){flex-direction:row;align-items:flex-start;gap:.9rem;padding:1rem}
-  .cartao:not(.cartao--destaque) .cartao__midia{flex:0 0 92px;width:92px;aspect-ratio:1/1;border-radius:var(--r-sm)}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine){flex-direction:row;align-items:flex-start;gap:.9rem;padding:1rem}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__midia{flex:0 0 92px;width:92px;aspect-ratio:1/1;border-radius:var(--r-sm)}
   /* na miniatura a arte inteira ficaria ilegível: o recorte preenche o quadrado
      (o título já está escrito ao lado); vale também para o `posicao` das capas */
-  .cartao:not(.cartao--destaque) .cartao__midia--conter img{object-fit:cover}
-  .cartao:not(.cartao--destaque) .cartao__corpo{padding:0;gap:.45rem;min-width:0}
-  .cartao:not(.cartao--destaque) .cartao__titulo{font-size:1.04rem}
-  .cartao:not(.cartao--destaque) .cartao__texto{font-size:.95rem;-webkit-line-clamp:3;line-clamp:3}
-  .cartao:not(.cartao--destaque) .cartao__rodape{padding-top:.2rem}
-  .cartao:not(.cartao--destaque) .etiqueta{padding:.2rem .5rem;font-size:.66rem}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__midia--conter img{object-fit:cover}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__corpo{padding:0;gap:.45rem;min-width:0}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__titulo{font-size:1.04rem}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__texto{font-size:.95rem;-webkit-line-clamp:3;line-clamp:3}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__rodape{padding-top:.2rem}
+  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .etiqueta{padding:.2rem .5rem;font-size:.66rem}
   .mais-noticias .botao{width:100%}
+  .cartao--vitrine{min-height:250px}
+  /* manchete no celular: resumo em até 6 linhas, com "Continuar lendo" */
+  .cartao--destaque:not(.is-aberto) .cartao__texto{display:-webkit-box;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
   /* anúncio no celular: mesma linha compacta das notícias, com a marca e o botão embaixo */
   .cartao--anuncio{flex-wrap:wrap}
   .cartao--anuncio .cartao__midia{min-height:0}

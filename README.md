@@ -186,8 +186,11 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
 
 ### Linha do tempo das notícias
 
-- **Manchete**: a primeira notícia de `dados.js` com `destaque: true` ocupa a linha inteira
-  da grade, em layout horizontal no computador, com o resumo completo.
+- **Topo, como num portal**: a primeira notícia com `destaque: true` vira a manchete, só de
+  texto, com o tema em cima e o título grande em azul. Ao lado (embaixo, no celular) fica a
+  vitrine: as duas próximas notícias que têm foto e link, com o título branco sobre a foto.
+  Artes com texto (`ajuste: 'conter'`) e anúncios não entram na vitrine, porque o título por
+  cima ficaria ilegível. As demais notícias seguem na ordem de `dados.js`.
 - **Na home** aparecem a manchete e as 6 seguintes; o botão "Ver todas as notícias" revela
   o resto. Escolher um tema também mostra todas as notícias daquele tema.
 - **Resumos** ficam em até 4 linhas. "Continuar lendo" só aparece quando o texto foi de
@@ -247,7 +250,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261207b`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261208`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.

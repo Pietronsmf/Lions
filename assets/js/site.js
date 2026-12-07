@@ -377,11 +377,12 @@
   /* =======================================================================
      NOTÍCIAS
      ======================================================================= */
-  function cartaoNoticia(n, i) {
+  /* papel: 'manchete' (cartão só de texto, título grande), 'vitrine' (título branco sobre a
+     foto, ao lado da manchete) ou nenhum (cartão comum da linha do tempo) */
+  function cartaoNoticia(n, papel) {
     const externo = n.url && /^https?:/.test(n.url);
     const atributos = externo ? ' target="_blank" rel="noopener"' : '';
-    /* a primeira notícia marcada como destaque vira manchete de duas colunas */
-    const manchete = n.destaque && i === 0 ? ' cartao--destaque' : '';
+    const manchete = papel === 'manchete' ? ' cartao--destaque' : '';
 
     const acao = n.url
       ? `<a class="cartao__link" href="${n.url}"${atributos}>${n.rotuloLink || 'Saiba mais'} ${ICONES.seta}</a>`
@@ -418,6 +419,35 @@
        o botão "Continuar lendo" fica por cima dessa área */
     const clicavel = n.url ? ' cartao--link' : '';
 
+    /* Vitrine: a foto ocupa o cartão e o título fica por cima, em branco. O próprio título é o
+       link (sempre há url: só notícias com link entram na vitrine). */
+    if (papel === 'vitrine') {
+      return `
+      <article class="cartao cartao--vitrine cartao--link revelar" data-categoria="${n.categoria}">
+        <div class="cartao__midia">
+          <img src="${n.imagem}" alt=""${posicao} loading="lazy" decoding="async">
+        </div>
+        <div class="cartao__corpo">
+          <span class="etiqueta">${n.categoria}</span>
+          <h3 class="cartao__titulo"><a class="cartao__link" href="${n.url}"${atributos}>${n.titulo}</a></h3>
+        </div>
+      </article>`;
+    }
+
+    /* Manchete: só texto, como na capa de um portal de notícias */
+    if (papel === 'manchete') {
+      return `
+      <article class="cartao cartao--destaque${clicavel} revelar" data-categoria="${n.categoria}">
+        <div class="cartao__corpo">
+          <span class="etiqueta">${n.categoria}</span>
+          <h3 class="cartao__titulo">${n.titulo}</h3>
+          <p class="cartao__texto" id="resumo-${n.id}">${n.resumo}</p>
+          <button class="cartao__mais" type="button" aria-expanded="false" aria-controls="resumo-${n.id}" hidden>Continuar lendo</button>
+          <div class="cartao__rodape">${acao}</div>
+        </div>
+      </article>`;
+    }
+
     return `
       <article class="cartao${manchete}${clicavel} revelar" data-categoria="${n.categoria}">
         <div class="cartao__midia${conter}"${fundo}>
@@ -448,7 +478,19 @@
         .join('');
     }
 
-    lista.innerHTML = DLC1.noticias.map(cartaoNoticia).join('');
+    /* Topo da linha do tempo, como num portal: a manchete (1ª notícia, com `destaque: true`) e,
+       ao lado, a vitrine com as duas próximas notícias que têm foto e link. Artes com texto
+       (`ajuste: 'conter'`) e anúncios não entram na vitrine: título por cima ficaria ilegível.
+       As demais seguem na ordem de dados.js. */
+    const [primeira, ...resto] = DLC1.noticias;
+    const temManchete = !!(primeira && primeira.destaque);
+    const vaiParaVitrine = (n) => n.url && !n.anuncio && n.ajuste !== 'conter';
+    const vitrine = temManchete ? resto.filter(vaiParaVitrine).slice(0, 2) : [];
+    const ordem = temManchete
+      ? [primeira, ...vitrine, ...resto.filter((n) => !vitrine.includes(n))]
+      : DLC1.noticias;
+    const papel = (n) => (temManchete && n === primeira ? 'manchete' : vitrine.includes(n) ? 'vitrine' : '');
+    lista.innerHTML = ordem.map((n) => cartaoNoticia(n, papel(n))).join('');
 
     /* A home mostra a manchete e as 6 seguintes; o resto fica a um clique.
        Com 20 notícias, a grade inteira passava de 5.000px no computador. */
