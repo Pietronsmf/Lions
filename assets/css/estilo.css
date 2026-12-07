@@ -86,7 +86,7 @@ input,select,textarea{font-size:max(1rem,16px)}
 
   --fs-xs:.75rem;
   --fs-sm:.875rem;
-  --fs-base:1rem;
+  --fs-base:1.0625rem;           /* 17px: o público do site inclui muitos leitores mais velhos */
   --fs-md:clamp(1.05rem,.99rem + .28vw,1.15rem);
   --fs-lg:clamp(1.22rem,1.08rem + .6vw,1.45rem);
   --fs-xl:clamp(1.45rem,1.2rem + 1.1vw,1.95rem);
@@ -202,6 +202,11 @@ strong{font-weight:700;color:var(--ink)}
 
 .cabecalho-secao{max-width:64ch;margin-bottom:clamp(1.75rem,1.4rem + 1.4vw,2.6rem)}
 .cabecalho-secao--centro{margin-inline:auto;text-align:center}
+/* Seção de apoio (patrocinadores): título e frase numa linha só, sem disputar com as notícias */
+.cabecalho-secao--compacto{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.4rem 2rem;margin-bottom:1.4rem}
+.cabecalho-secao--compacto h2{font-size:var(--fs-xl)}
+.cabecalho-secao--compacto h2::after{width:44px;height:3px;margin-top:.7rem}
+.cabecalho-secao--compacto .subtitulo-secao{margin-top:0;font-size:var(--fs-base)}
 .sobretitulo{
   display:inline-flex;align-items:center;gap:.55rem;
   font-family:var(--font-display);font-size:var(--fs-xs);font-weight:700;
@@ -525,47 +530,54 @@ a.contato-item:active{transform:scale(.985)}
    palavra em vez de ficar solta na lateral */
 .atalho h3{font-size:1.06rem;letter-spacing:-.015em;line-height:1.25}
 .atalho h3 svg{display:inline-block;vertical-align:-.12em;margin-left:.3rem;width:16px;height:16px;color:var(--brand);transition:transform var(--t-ui) var(--ease-out)}
-.atalho p{color:var(--ink-2);font-size:.9rem;line-height:1.55}
+.atalho p{color:var(--ink-2);font-size:.95rem;line-height:1.55}
 
-/* ---------- 14. Cartões de notícia ---------- */
+/* ---------- 14. Cartões de notícia (linha do tempo) ----------
+   Linguagem editorial: foto com as cores reais, rótulo, título, resumo de até 4 linhas.
+   Só o que é clicável reage ao mouse; com link, o cartão inteiro é a área de clique. */
 .cartao{
-  display:flex;flex-direction:column;background:var(--surface);
+  position:relative;display:flex;flex-direction:column;background:var(--surface);
   border-radius:var(--r-lg);overflow:hidden;
-  box-shadow:0 0 0 1px var(--line),var(--shadow-sm);
+  box-shadow:0 0 0 1px var(--line);
   transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);
 }
-.cartao:has(a:active){transform:scale(.99)}
+.cartao--link:has(a:active){transform:scale(.99)}
+.cartao--link:has(.cartao__link:focus-visible){outline:3px solid var(--foco);outline-offset:3px}
 .cartao__midia{position:relative;overflow:hidden;background:var(--surface-2);aspect-ratio:16/10}
 .cartao__midia img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
-/* Véu azul que unifica a grade como no feed; some no hover */
-.cartao__midia::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,61,170,.16),rgba(5,33,94,.3));
-  mix-blend-mode:multiply;transition:opacity 450ms var(--ease-out);
+.cartao__corpo{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.25rem 1.35rem 1.3rem;flex:1}
+.cartao__titulo{font-size:1.14rem;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
+/* resumo limitado a 4 linhas; "Continuar lendo" abre o resto no próprio cartão */
+.cartao__texto{
+  color:var(--ink-2);font-size:1rem;line-height:1.6;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;
 }
-@media (hover:none){
-  .cartao__midia::after{background:linear-gradient(180deg,rgba(10,61,170,.08),rgba(5,33,94,.14))}
+.cartao.is-aberto .cartao__texto,.cartao--destaque .cartao__texto{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
+.cartao__mais{
+  position:relative;z-index:1;margin-top:-.2rem;padding:.35rem 0;min-height:32px;
+  font-size:.88rem;font-weight:700;color:var(--brand);text-decoration:underline;
+  text-underline-offset:3px;text-decoration-thickness:1px;border-radius:4px;
 }
-.cartao__corpo{display:flex;flex-direction:column;gap:.65rem;padding:1.3rem 1.4rem 1.4rem;flex:1}
-.cartao__titulo{font-size:1.1rem;line-height:1.3;letter-spacing:-.018em}
-.cartao__texto{color:var(--ink-2);font-size:.93rem;line-height:1.6;flex:1}
-.cartao__rodape{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-  margin-top:.35rem;padding-top:.85rem;border-top:1px solid var(--line);font-size:var(--fs-xs);color:var(--ink-3)}
-.cartao__link{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;color:var(--brand);font-size:.86rem;border-radius:999px}
+.cartao__rodape{display:flex;align-items:center;gap:.75rem;margin-top:auto;padding-top:.5rem;font-size:var(--fs-xs);color:var(--ink-3)}
+.cartao__link{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;color:var(--brand);font-size:.9rem;border-radius:999px}
+.cartao__link:focus-visible{outline:none}
+.cartao--link .cartao__link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .cartao__link svg{
   width:30px;height:30px;padding:7px;border-radius:50%;flex-shrink:0;
   background:var(--lions-gold);color:var(--lions-blue-900);
   transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);
 }
-.cartao__nota{font-size:.8rem;color:var(--ink-3)}
-/* "Ver mais notícias": só existe no celular (ver o bloco de até 760px) */
-.mais-noticias{display:none;justify-content:center;margin-top:1.25rem}
-.mais-noticias .botao{width:100%}
-.mais-noticias__total{color:var(--ink-3);font-weight:500}
-/* Arte com texto (banner, logo): aparece inteira, sem véu; o `fundo` de dados.js
-   pinta as sobras com a cor da própria arte */
+.cartao__nota{font-size:.84rem;color:var(--ink-3)}
+/* "Ver todas as notícias": a home mostra a manchete e as 6 seguintes */
+.mais-noticias{display:flex;justify-content:center;margin-top:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.mais-noticias__total{
+  display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .45em;margin-left:.15rem;
+  border-radius:999px;background:var(--surface-2);color:var(--ink-2);font-size:.8rem;font-weight:700;
+}
+#lista-noticias.is-recolhida > .cartao:nth-child(n+8){display:none}
+/* Arte com texto (banner, logo): aparece inteira; o `fundo` de dados.js pinta as sobras
+   com a cor da própria arte */
 .cartao__midia--conter img{object-fit:contain}
-.cartao__midia--conter::after{display:none}
 
 /* Envie sua notícia: canal de pauta abaixo da grade */
 .pauta{
@@ -580,11 +592,10 @@ a.contato-item:active{transform:scale(.985)}
 
 /* Manchete: a primeira notícia ocupa a linha inteira. A área da imagem fica perto
    de 2:1 para que banners com texto (comuns nas artes do Distrito) não sejam cortados. */
-.cartao--destaque{grid-column:1 / -1;
-  box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 6%,transparent),0 0 0 7px var(--line),var(--shadow)}
+.cartao--destaque{grid-column:1 / -1;box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .cartao--destaque .cartao__midia{aspect-ratio:2/1}
-.cartao--destaque .cartao__titulo{font-size:var(--fs-xl);line-height:1.18}
-.cartao--destaque .cartao__texto{font-size:1rem;max-width:62ch}
+.cartao--destaque .cartao__titulo{font-size:var(--fs-xl);line-height:1.16;letter-spacing:-.025em}
+.cartao--destaque .cartao__texto{font-size:1.04rem;max-width:62ch}
 @media (min-width:1024px){
   .cartao--destaque{flex-direction:row}
   .cartao--destaque .cartao__midia{flex:0 0 56%;aspect-ratio:auto;min-height:340px}
@@ -605,8 +616,7 @@ a.contato-item:active{transform:scale(.985)}
 .destaque{
   display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
   background:var(--surface);border-radius:var(--r-xl);overflow:hidden;
-  /* dupla borda sem DOM extra: anel tingido + contorno fino */
-  box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 6%,transparent),0 0 0 7px var(--line),var(--shadow);
+  box-shadow:0 0 0 1px var(--line),var(--shadow);
 }
 .destaque__midia{position:relative;min-height:340px;background:var(--surface-2)}
 .destaque__midia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -922,12 +932,14 @@ a.pilar:active{transform:scale(.985)}
   .atalho:hover{background:var(--surface-2)}
   .atalho:hover h3 svg{transform:translateX(3px)}
 
-  .cartao:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line-strong),var(--shadow-lg)}
-  .cartao:hover .cartao__midia img{transform:scale(1.04)}
-  .cartao:hover .cartao__midia--conter img{transform:none}
-  .cartao:hover .cartao__midia::after{opacity:0}
-  .cartao:hover .cartao__link svg{transform:translateX(4px);box-shadow:0 5px 14px -4px rgba(249,201,17,.8)}
-  .cartao--destaque:hover{transform:translateY(-2px)}
+  /* só cartão com link reage: o que não leva a lugar nenhum não finge ser botão */
+  .cartao--link:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line-strong),var(--shadow-lg)}
+  .cartao--link:hover .cartao__midia img{transform:scale(1.035)}
+  .cartao--link:hover .cartao__midia--conter img{transform:none}
+  .cartao--link:hover .cartao__titulo{color:var(--brand)}
+  .cartao--link:hover .cartao__link svg{transform:translateX(4px);box-shadow:0 5px 14px -4px rgba(249,201,17,.8)}
+  .cartao--destaque.cartao--link:hover{transform:translateY(-2px)}
+  .cartao__mais:hover{color:var(--ink)}
 
   a.pilar:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line-strong),var(--shadow)}
 
@@ -1016,8 +1028,16 @@ a.pilar:active{transform:scale(.985)}
   .marca__nome-curto{display:inline}
   /* o selo do hero ocupa a largura toda: o sol de cima ficaria atrás do texto */
   .hero{background-size:0 0,245px 245px,auto,auto}
-  #lista-noticias.is-recolhida > .cartao:nth-child(n+7){display:none}
-  .mais-noticias{display:flex}
+  /* linha do tempo no celular: cada notícia vira uma linha compacta, miniatura à
+     esquerda e texto à direita, como num app de notícias; a manchete segue grande */
+  .cartao:not(.cartao--destaque){flex-direction:row;align-items:flex-start;gap:.9rem;padding:1rem}
+  .cartao:not(.cartao--destaque) .cartao__midia{flex:0 0 92px;width:92px;aspect-ratio:1/1;border-radius:var(--r-sm)}
+  .cartao:not(.cartao--destaque) .cartao__corpo{padding:0;gap:.45rem;min-width:0}
+  .cartao:not(.cartao--destaque) .cartao__titulo{font-size:1.04rem}
+  .cartao:not(.cartao--destaque) .cartao__texto{font-size:.95rem;-webkit-line-clamp:3;line-clamp:3}
+  .cartao:not(.cartao--destaque) .cartao__rodape{padding-top:.2rem}
+  .cartao:not(.cartao--destaque) .etiqueta{padding:.2rem .5rem;font-size:.66rem}
+  .mais-noticias .botao{width:100%}
   .hero__selo{font-size:.7rem;gap:.45rem;padding:.38rem .85rem .38rem .4rem;margin-bottom:1.1rem}
   .hero__selo b{font-size:.66rem;white-space:nowrap;padding:.2rem .55rem}
   .hero__titulo em{white-space:normal}
@@ -1062,7 +1082,6 @@ a.pilar:active{transform:scale(.985)}
 @media (prefers-contrast:more){
   :root{--line:#8f9ab0;--line-strong:#5f6b84;--ink-2:#1f2a40;--ink-3:#3a4660}
   :root[data-tema="escuro"]{--line:#5f6f93;--line-strong:#8a98b8;--ink-2:#dde4f2;--ink-3:#b9c3d8}
-  .cartao__midia::after{display:none}
 }
 
 /* ---------- 28. Impressão ---------- */

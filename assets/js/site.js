@@ -392,15 +392,20 @@
     /* `posicao: 'top'` ancora o recorte no alto, para capas com título em cima */
     const posicao = n.posicao ? ` style="object-position:center ${n.posicao}"` : '';
 
+    /* com link, o cartão inteiro vira área de clique (o ::after do link cobre o cartão);
+       o botão "Continuar lendo" fica por cima dessa área */
+    const clicavel = n.url ? ' cartao--link' : '';
+
     return `
-      <article class="cartao${manchete} revelar" data-categoria="${n.categoria}">
+      <article class="cartao${manchete}${clicavel} revelar" data-categoria="${n.categoria}">
         <div class="cartao__midia${conter}"${fundo}>
           <img src="${n.imagem}" alt="${n.titulo}"${posicao} loading="lazy" decoding="async">
         </div>
         <div class="cartao__corpo">
           <span class="etiqueta">${n.categoria}</span>
           <h3 class="cartao__titulo">${n.titulo}</h3>
-          <p class="cartao__texto">${n.resumo}</p>
+          <p class="cartao__texto" id="resumo-${n.id}">${n.resumo}</p>
+          <button class="cartao__mais" type="button" aria-expanded="false" aria-controls="resumo-${n.id}" hidden>Continuar lendo</button>
           <div class="cartao__rodape">${acao}</div>
         </div>
       </article>`;
@@ -423,16 +428,16 @@
 
     lista.innerHTML = DLC1.noticias.map(cartaoNoticia).join('');
 
-    /* No celular a grade vira uma coluna só: 18 cartões passariam de 9.000px de rolagem.
-       Lá mostramos os 6 primeiros e um botão revela o resto (o CSS só recolhe abaixo de 760px). */
-    const LIMITE_CELULAR = 6;
+    /* A home mostra a manchete e as 6 seguintes; o resto fica a um clique.
+       Com 20 notícias, a grade inteira passava de 5.000px no computador. */
+    const LIMITE = 7;
     let expandir = () => {};
-    if (DLC1.noticias.length > LIMITE_CELULAR) {
+    if (DLC1.noticias.length > LIMITE) {
       lista.classList.add('is-recolhida');
       lista.insertAdjacentHTML('afterend', `
         <div class="mais-noticias">
           <button class="botao botao--contorno" type="button" aria-controls="lista-noticias">
-            Ver mais notícias <span class="mais-noticias__total">+${DLC1.noticias.length - LIMITE_CELULAR}</span>
+            Ver todas as notícias <span class="mais-noticias__total">${DLC1.noticias.length}</span>
           </button>
         </div>`);
       const caixa = lista.nextElementSibling;
@@ -441,7 +446,7 @@
         lista.classList.remove('is-recolhida');
         caixa.remove();
         /* o foco iria para o <body> junto com o botão: leva para a primeira notícia revelada */
-        const proxima = lista.children[LIMITE_CELULAR];
+        const proxima = lista.children[LIMITE];
         if (focar && proxima) {
           proxima.setAttribute('tabindex', '-1');
           proxima.focus({ preventScroll: true });
@@ -476,6 +481,29 @@
         atualizarContador(visiveis);
       });
     }
+
+    /* "Continuar lendo" só aparece quando o resumo foi de fato cortado pelas 4 linhas.
+       A medida muda com a largura, com filtros e com o "ver todas": o ResizeObserver da
+       lista refaz a conta sempre que a grade muda de tamanho. */
+    const marcarResumos = () => {
+      $$('.cartao', lista).forEach((card) => {
+        const texto = $('.cartao__texto', card);
+        const botao = $('.cartao__mais', card);
+        if (!texto || !botao || card.classList.contains('is-aberto')) return;
+        botao.hidden = !(texto.scrollHeight > texto.clientHeight + 2);
+      });
+    };
+    marcarResumos();
+    if ('ResizeObserver' in window) new ResizeObserver(marcarResumos).observe(lista);
+
+    lista.addEventListener('click', (e) => {
+      const botao = e.target.closest('.cartao__mais');
+      if (!botao) return;
+      const card = botao.closest('.cartao');
+      const aberto = card.classList.toggle('is-aberto');
+      botao.setAttribute('aria-expanded', String(aberto));
+      botao.textContent = aberto ? 'Mostrar menos' : 'Continuar lendo';
+    });
 
     observarRevelacao();
   }
