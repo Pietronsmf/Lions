@@ -202,6 +202,8 @@ strong{font-weight:700;color:var(--ink)}
 .cabecalho-secao--compacto{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.4rem 2rem;margin-bottom:1.4rem}
 .cabecalho-secao--compacto h2{font-size:var(--fs-xl)}
 .cabecalho-secao--compacto h2::after{width:44px;height:3px;margin-top:.7rem}
+/* sem o traço dourado sob o título (patrocinadores e causas da home) */
+.cabecalho-secao.sem-regua h2::after{content:none}
 .cabecalho-secao--compacto .subtitulo-secao{margin-top:0;font-size:var(--fs-base)}
 .sobretitulo{
   display:inline-flex;align-items:center;gap:.55rem;
@@ -733,16 +735,25 @@ a.pilar:active{transform:scale(.985)}
 .secao--escura .numero-grande{color:var(--lions-gold)}
 
 /* ---------- 17. Causas na home ----------
-   Texto e botão à esquerda; à direita, as oito causas como atalhos para o trecho de cada
-   uma em causas.html. Lado a lado, o título deixa de disputar com a lista. */
-.causas-home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,1rem + 3.5vw,4.5rem);align-items:center}
-.causas-home .cabecalho-secao{margin-bottom:1.8rem}
-.faixa-causas{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:0}
+   Título e texto em cima, com o botão à direita; embaixo, as oito causas num painel só,
+   dividido em células por linhas finas (como o painel de atalhos do topo). Cada célula leva
+   ao trecho da causa em causas.html. */
+.causas-home__topo{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;
+  margin-bottom:clamp(1.75rem,1.4rem + 1.2vw,2.5rem);
+}
+.causas-home__topo .cabecalho-secao{margin-bottom:0}
+.faixa-causas{
+  list-style:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-radius:var(--r-xl);overflow:hidden;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+/* linhas finas à direita e embaixo de cada célula; as da borda somem no overflow do painel */
+.faixa-causas li{box-shadow:1px 0 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.14)}
 .causa-mini{
-  display:flex;align-items:center;gap:.85rem;min-height:66px;padding:.85rem 1rem;border-radius:var(--r);
-  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
-  color:#fff;font-weight:700;font-size:.98rem;line-height:1.25;
-  transition:background-color var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out),transform var(--t-press) var(--ease-out);
+  display:flex;align-items:center;gap:.85rem;height:100%;min-height:78px;padding:1rem 1.25rem;
+  color:#fff;font-weight:700;font-size:1rem;line-height:1.25;
+  transition:background-color var(--t-ui) var(--ease-out),transform var(--t-press) var(--ease-out);
 }
 .causa-mini:active{transform:scale(.98)}
 .causa-mini__icone{
@@ -752,17 +763,10 @@ a.pilar:active{transform:scale(.985)}
 }
 .causa-mini__icone svg{width:22px;height:22px}
 .causa-mini__nome{flex:1}
-/* a seta aparece em cada causa: diz que é clicável sem precisar de texto */
-.causa-mini::after{
-  content:"";width:18px;height:18px;flex-shrink:0;opacity:.55;background:currentColor;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/%3E%3C/svg%3E") center/contain no-repeat;
-  transition:opacity var(--t-ui) var(--ease-out),transform var(--t-ui) var(--ease-out);
-}
-/* celular: ícone em cima do nome, sem a seta; duas colunas cabem sem o nome quebrar em 3 linhas */
+@media (max-width:900px){.faixa-causas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* celular: ícone em cima do nome, para o nome não quebrar em 3 linhas */
 @media (max-width:560px){
-  .causa-mini{flex-direction:column;align-items:flex-start;gap:.6rem;min-height:0;padding:.9rem}
-  .causa-mini::after{display:none}
+  .causa-mini{flex-direction:column;align-items:flex-start;gap:.6rem;min-height:0;padding:.95rem}
   .causa-mini__icone{width:36px;height:36px}
 }
 /* âncoras das causas em causas.html não ficam escondidas sob o cabeçalho fixo */
@@ -918,33 +922,22 @@ a.pilar:active{transform:scale(.985)}
 .acordeao__conteudo{padding:0 1.3rem 1.4rem;color:var(--ink-2);font-family:var(--font-body);font-size:.96rem;line-height:1.72}
 .acordeao__conteudo>*+*{margin-top:.8rem}
 
-/* ---------- 21. Apoiadores: faixa contínua ----------
-   Os logos deslizam devagar da direita para a esquerda, com as bordas esmaecidas. Param
-   quando o mouse ou o foco do teclado estão sobre a faixa, para dar tempo de clicar.
-   Com "reduzir movimento" a faixa fica parada, como uma grade centralizada. */
-.apoiadores{
-  display:flex;overflow:hidden;padding-block:.45rem;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+/* ---------- 21. Apoiadores: barra única ----------
+   Os patrocinadores dividem uma barra só, separados por linhas finas, sem caixas soltas.
+   No computador todos aparecem lado a lado; no celular a barra desliza com o dedo e para
+   encaixada em cada logo (o próximo aparece pela metade, convidando a deslizar). */
+.apoiadores__lista{
+  list-style:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
+  background:var(--surface);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--shadow-sm);
 }
-.apoiadores__trilho{
-  list-style:none;display:flex;flex:0 0 auto;gap:1rem;margin:0;padding:0 1rem 0 0;
-  animation:desfilar 38s linear infinite;
-}
-@keyframes desfilar{to{transform:translateX(-100%)}}
-.apoiadores:hover .apoiadores__trilho,.apoiadores:focus-within .apoiadores__trilho{animation-play-state:paused}
+.apoiadores__lista li{box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
 .apoiador{
-  display:block;width:228px;padding:.55rem;background:var(--surface);border-radius:var(--r-lg);
-  box-shadow:0 0 0 1px var(--line);
-  transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out);
-}
-@media (prefers-reduced-motion:reduce){
-  .apoiadores{-webkit-mask-image:none;mask-image:none}
-  .apoiadores__trilho{animation:none;flex:1 1 auto;flex-wrap:wrap;justify-content:center;padding:0}
-  .apoiadores__trilho[aria-hidden]{display:none}
+  display:block;height:100%;padding:1rem;
+  transition:background-color var(--t-ui) var(--ease-out),transform var(--t-press) var(--ease-out);
 }
 .apoiador:active{transform:scale(.98)}
-.apoiador img{width:100%;border-radius:calc(var(--r-lg) - .55rem);aspect-ratio:16/9;object-fit:contain;background:#fff}
+.apoiador img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:var(--r-sm);
+  transition:transform var(--t-ui) var(--ease-out)}
 
 /* ---------- 22. Chamada para ação ---------- */
 .chamada{
@@ -1076,10 +1069,10 @@ a.pilar:active{transform:scale(.985)}
   .clube:has(.clube__pagina):hover{box-shadow:0 0 0 1px var(--brand),var(--shadow-sm);transform:translateX(2px)}
   .governador:hover{box-shadow:0 0 0 1px var(--brand),var(--shadow-sm)}
   .governador--atual:hover{box-shadow:0 0 0 1.5px var(--lions-gold),var(--shadow)}
-  .apoiador:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--brand),var(--shadow)}
-  .causa-mini:hover{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(249,201,17,.55)}
-  .causa-mini:hover .causa-mini__icone{transform:scale(1.06)}
-  .causa-mini:hover::after{opacity:1;transform:translateX(3px)}
+  .apoiador:hover{background:var(--surface-2)}
+  .apoiador:hover img{transform:scale(1.03)}
+  .causa-mini:hover{background:rgba(255,255,255,.1)}
+  .causa-mini:hover .causa-mini__icone{transform:scale(1.08)}
 
   .rodape a:hover{color:var(--lions-gold)}
   .rodape__logo:hover{transform:translateY(-2px)}
@@ -1108,7 +1101,6 @@ a.pilar:active{transform:scale(.985)}
   .chamada{background-size:165px 165px,185px 185px,auto,auto;
     background-position:right -80px top -84px,right -88px bottom -94px,0 0,0 0}
   /* causas e fechamento empilham: texto em cima, lista/convite embaixo */
-  .causas-home{grid-template-columns:minmax(0,1fr)}
   .fechamento{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:1340px){
@@ -1143,8 +1135,10 @@ a.pilar:active{transform:scale(.985)}
   .pauta__acoes,.pauta__acoes .botao{width:100%}
   .grupo-botoes .botao{flex:1 1 100%}
   .grupo-botoes .link-seta{flex:1 1 100%;justify-content:center}
-  .apoiador{width:182px}
-  .apoiadores__trilho{gap:.75rem;padding-right:.75rem}
+  .apoiadores__lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    scrollbar-width:none}
+  .apoiadores__lista::-webkit-scrollbar{display:none}
+  .apoiadores__lista li{flex:0 0 62%;scroll-snap-align:start}
   .container,.container-estreito{width:min(100% - 2rem,var(--container))}
   .destaque{grid-template-columns:minmax(0,1fr)}
   /* min-height junto de aspect-ratio derivava a largura e estourava a coluna */

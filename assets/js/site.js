@@ -783,21 +783,18 @@
   function montarApoiadores() {
     const lista = $('#lista-apoiadores');
     if (!lista) return;
-    /* Faixa contínua de patrocinadores: a lista vai duas vezes, lado a lado, e as duas
-       deslizam juntas; quando a primeira sai inteira, a segunda está no lugar dela e o laço
-       fecha sem salto. A cópia é só visual: fica oculta para leitores de tela e fora do Tab.
-       Com "reduzir movimento" a faixa para e vira uma grade (ver o CSS). */
-    const itens = (copia) => DLC1.apoiadores.map((a) => {
-      /* `fundo` casa a cor do bloco com a da arte, evitando tarjas brancas */
-      const fundo = a.fundo ? ` style="background:${a.fundo}"` : '';
-      return `
-        <li><a class="apoiador" href="${a.url}" target="_blank" rel="noopener" title="${a.nome}"${copia ? ' tabindex="-1"' : ''}>
-          <img src="${a.imagem}" alt="${copia ? '' : a.nome}"${fundo} loading="lazy" decoding="async">
-        </a></li>`;
-    }).join('');
+    /* Barra única de patrocinadores: no computador todos lado a lado, separados por linhas
+       finas; no celular a barra desliza com o dedo e para encaixada em cada logo. */
     lista.innerHTML = `
-      <ul class="apoiadores__trilho">${itens(false)}</ul>
-      <ul class="apoiadores__trilho" aria-hidden="true">${itens(true)}</ul>`;
+      <ul class="apoiadores__lista">${DLC1.apoiadores.map((a) => {
+        /* `fundo` casa a cor do bloco com a da arte, evitando tarjas brancas */
+        const fundo = a.fundo ? ` style="background:${a.fundo}"` : '';
+        return `
+        <li><a class="apoiador" href="${a.url}" target="_blank" rel="noopener" title="${a.nome}">
+          <img src="${a.imagem}" alt="${a.nome}"${fundo} loading="lazy" decoding="async">
+        </a></li>`;
+      }).join('')}
+      </ul>`;
   }
 
   /* =======================================================================
