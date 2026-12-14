@@ -617,6 +617,17 @@ a.contato-item:active{transform:scale(.985)}
 .acesso__item-seta svg{width:17px;height:17px}
 .acesso__item:active .acesso__item-seta{transform:scale(.9)}
 
+/* apoiador de um clube, na página do clube */
+.apoio-clube{margin-top:clamp(2.2rem,1.8rem + 1.6vw,3.2rem);padding-top:clamp(1.6rem,1.3rem + 1vw,2.2rem);border-top:1px solid var(--line)}
+.apoio-clube__marca{
+  display:block;max-width:440px;padding:.45rem;border-radius:var(--r-xl);
+  background:color-mix(in srgb,var(--brand) 5%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 11%,transparent);
+  transition:transform var(--t-press) var(--ease-out);
+}
+.apoio-clube__marca:active{transform:scale(.98)}
+.apoio-clube__marca img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:calc(var(--r-xl) - .45rem)}
+
 /* patrocinadores: título à esquerda, convite para patrocinar à direita */
 .patrocinio__topo{
   display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2.5rem;
@@ -678,6 +689,10 @@ a.contato-item:active{transform:scale(.985)}
 /* Arte com texto (banner, logo): aparece inteira; o `fundo` de dados.js pinta as sobras
    com a cor da própria arte */
 .cartao__midia--conter img{object-fit:contain}
+.sem-quebra{white-space:nowrap}
+/* notícia ainda sem foto: o emblema sobre o azul da marca, para a grade não quebrar */
+.cartao__midia--vazia{display:grid;place-items:center;background:linear-gradient(140deg,var(--lions-blue-900),var(--lions-blue))}
+.cartao .cartao__midia--vazia img{width:28%;max-width:84px;height:auto;object-fit:contain}
 
 /* Anúncio de patrocinador na linha do tempo: faixa compacta da largura da grade, com tom
    dourado suave e a marca à direita, para não ser confundido com uma notícia do Distrito */
@@ -734,18 +749,26 @@ a.contato-item:active{transform:scale(.985)}
 
 .cartao--vitrine{min-height:290px;background:var(--lions-blue-900);box-shadow:none;color:#fff}
 .cartao--vitrine .cartao__midia{position:absolute;inset:0;aspect-ratio:auto;background:var(--lions-blue-900)}
-/* véu só onde há texto: escurece o alto (tema) e a base (título), deixa o meio da foto limpo */
+/* tema e título juntos na base, sobre o véu escuro; o alto da foto fica limpo (muitas artes
+   já trazem um título escrito no alto, que o rótulo encobriria) */
 .cartao--vitrine .cartao__midia::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(3,12,34,.55) 0%,rgba(3,12,34,0) 30%,rgba(3,12,34,0) 42%,rgba(3,12,34,.88) 100%);
+  background:linear-gradient(180deg,rgba(3,12,34,0) 38%,rgba(3,12,34,.5) 62%,rgba(3,12,34,.9) 100%);
 }
-.cartao--vitrine .cartao__corpo{position:relative;justify-content:space-between;padding:1.3rem 1.5rem 1.4rem}
+.cartao--vitrine .cartao__corpo{position:relative;justify-content:flex-end;gap:.45rem;padding:1.3rem 1.5rem 1.4rem}
 .cartao--vitrine .etiqueta{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .cartao--vitrine .cartao__titulo{
   font-size:clamp(1.3rem,1.05rem + .9vw,1.7rem);line-height:1.15;letter-spacing:-.02em;
   color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4);text-wrap:balance;
 }
 .cartao--vitrine .cartao__abrir{color:#fff}
+
+/* manchete com foto: a imagem grande em cima, o texto embaixo, sem centralizar no vazio */
+.cartao--destaque-foto .cartao__midia{aspect-ratio:2/1}
+.cartao--destaque-foto .etiqueta{margin-bottom:0}
+.cartao--destaque-foto .cartao__rodape{margin-bottom:0}
+.cartao--destaque-foto .cartao__titulo{font-size:clamp(1.7rem,1.2rem + 1.9vw,2.6rem)}
+@media (max-width:760px){.cartao--destaque-foto .cartao__midia{aspect-ratio:16/10}}
 
 @media (min-width:1024px){
   /* manchete ocupa duas colunas e duas linhas; a vitrine preenche a terceira coluna */
@@ -761,6 +784,7 @@ a.contato-item:active{transform:scale(.985)}
 .noticia__midia--conter img{object-fit:contain}
 .noticia__data{font-size:.92rem;color:var(--ink-3);margin-bottom:.6rem}
 .noticia__texto{font-size:1.16rem;line-height:1.75;color:var(--ink-2);max-width:66ch}
+.noticia__texto p + p{margin-top:1.05rem}
 .noticia__acoes{margin-top:1.6rem}
 .noticia-nav{margin-top:clamp(2.2rem,1.8rem + 1.6vw,3.2rem);padding-top:clamp(1.6rem,1.3rem + 1vw,2.2rem);border-top:1px solid var(--line)}
 .noticia-nav__grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.6rem}
@@ -1244,18 +1268,22 @@ a.pilar:active{transform:scale(.985)}
   .marca__nome-curto{display:inline}
   /* o selo do hero ocupa a largura toda: o sol de cima ficaria atrás do texto */
   .hero{background-size:0 0,245px 245px,auto,auto}
-  /* linha do tempo no celular: cada notícia vira uma linha compacta, miniatura à
-     esquerda e texto à direita, como num app de notícias; a manchete segue grande */
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine){flex-direction:row;align-items:flex-start;gap:.9rem;padding:1rem}
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__midia{flex:0 0 92px;width:92px;aspect-ratio:1/1;border-radius:var(--r-sm)}
-  /* na miniatura a arte inteira ficaria ilegível: o recorte preenche o quadrado
-     (o título já está escrito ao lado); vale também para o `posicao` das capas */
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__midia--conter img{object-fit:cover}
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__corpo{padding:0;gap:.45rem;min-width:0}
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__titulo{font-size:1.04rem}
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__texto{font-size:.95rem;-webkit-line-clamp:3;line-clamp:3}
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .cartao__rodape{padding-top:.2rem}
-  .cartao:not(.cartao--destaque):not(.cartao--vitrine) .etiqueta{padding:.2rem .5rem;font-size:.66rem}
+  /* Celular (onde está a maior parte do público, muitos leitores mais velhos): notícias com
+     foto grande na largura toda e título embaixo; letra e áreas de toque maiores. */
+  :root{--fs-base:1.125rem}
+  .cartao__titulo{font-size:1.3rem;line-height:1.24}
+  .cartao__corpo{padding:1.2rem 1.25rem 1.3rem}
+  .cartao__nota{font-size:.95rem}
+  .etiqueta{font-size:.78rem;padding:.3rem .65rem}
+  .cartao--destaque .cartao__texto{font-size:1.12rem}
+  .cartao--vitrine .cartao__titulo{font-size:1.5rem}
+  .subtitulo-secao{font-size:1.1rem}
+  .migalhas{font-size:.85rem}
+  .chip{font-size:.98rem}
+  .acesso__item-texto b{font-size:1.15rem}
+  .acesso__item-texto span{font-size:1rem}
+  .rodape__lista{font-size:1.02rem;gap:.8rem}
+  .noticia__texto{font-size:1.2rem}
   .mais-noticias .botao{width:100%}
   .cartao--vitrine{min-height:250px}
   .noticia-nav__grade{grid-template-columns:minmax(0,1fr)}
@@ -1263,15 +1291,17 @@ a.pilar:active{transform:scale(.985)}
   .noticia__acoes .botao{width:100%;justify-content:center}
   /* manchete no celular: resumo em até 6 linhas, com "Continuar lendo" */
   .cartao--destaque:not(.is-aberto) .cartao__texto{display:-webkit-box;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
-  /* anúncio no celular: mesma linha compacta das notícias, com a marca e o botão embaixo */
-  .cartao--anuncio{flex-wrap:wrap}
-  .cartao--anuncio .cartao__midia{min-height:0}
-  .anuncio__marca{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between;padding:.2rem 0 0;gap:.75rem}
-  .anuncio__marca img{width:116px}
+  /* anúncio no celular: foto grande em cima, texto e a marca com o botão embaixo */
+  .cartao--anuncio{flex-direction:column}
+  .cartao--anuncio .cartao__midia{flex:none;min-height:0;aspect-ratio:16/10}
+  .cartao--anuncio .cartao__corpo{padding:1.2rem 1.25rem .4rem}
+  .anuncio__marca{flex:none;flex-direction:row;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 1.25rem 1.3rem}
+  .anuncio__marca img{width:132px}
+  .cartao--anuncio .cartao__titulo{font-size:1.25rem}
+  .cartao--anuncio .cartao__texto{font-size:1.02rem}
   .hero__selo{font-size:.7rem;gap:.45rem;padding:.38rem .85rem .38rem .4rem;margin-bottom:1.1rem}
   .hero__selo b{font-size:.66rem;white-space:nowrap;padding:.2rem .55rem}
   .hero__titulo em{white-space:normal}
-  .etiqueta{font-size:.72rem}
   .rodape__logo{max-width:250px}
   /* nowrap: coluna + wrap criaria várias colunas e os chips esticariam a página */
   .painel-ferramentas{flex-direction:column;flex-wrap:nowrap;align-items:stretch}

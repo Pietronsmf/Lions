@@ -381,6 +381,9 @@
      ======================================================================= */
   /* papel: 'manchete' (cartão só de texto, título grande), 'vitrine' (título branco sobre a
      foto, ao lado da manchete) ou nenhum (cartão comum da linha do tempo) */
+  /* "DLC-1" nunca quebra no hífen (ficava "DLC-" numa linha e "1" na outra) */
+  const tituloSemQuebra = (t) => String(t).replace(/DLC-1/g, '<span class="sem-quebra">DLC-1</span>');
+
   /* Destino do clique numa notícia: o link dela (vídeo, página do clube, site externo) ou,
      quando não há link, a página própria da notícia (noticia.html?id=...). */
   const destinoNoticia = (n) => {
@@ -413,8 +416,8 @@
           <img src="${n.imagem}" alt="${n.titulo}" loading="lazy" decoding="async">
         </div>
         <div class="cartao__corpo">
-          <span class="etiqueta etiqueta--ouro">Patrocinador</span>
-          <h3 class="cartao__titulo">${n.titulo}</h3>
+          <span class="etiqueta etiqueta--ouro">Patrocinado</span>
+          <h3 class="cartao__titulo">${tituloSemQuebra(n.titulo)}</h3>
           <p class="cartao__texto" id="resumo-${n.id}">${n.resumo}</p>
           <button class="cartao__mais" type="button" aria-expanded="false" aria-controls="resumo-${n.id}" hidden>Continuar lendo</button>
         </div>
@@ -439,21 +442,31 @@
         </div>
         <div class="cartao__corpo">
           <span class="etiqueta">${n.categoria}</span>
-          <h3 class="cartao__titulo"><a class="cartao__abrir" href="${destino.href}"${destino.attrs}>${n.titulo}</a></h3>
+          <h3 class="cartao__titulo"><a class="cartao__abrir" href="${destino.href}"${destino.attrs}>${tituloSemQuebra(n.titulo)}</a></h3>
         </div>
       </article>`;
     }
 
-    /* Manchete: só texto, como na capa de um portal de notícias */
+    /* Manchete: só texto, como na capa de um portal de notícias. Sem link próprio mas com
+       texto completo (`texto`), ela leva à página da notícia. */
     if (papel === 'manchete') {
+      const leva = n.url || n.texto;
+      const acaoManchete = !n.url && n.texto
+        ? `<a class="cartao__link" href="${destino.href}">Ler a notícia completa ${ICONES.seta}</a>${n.nota ? `<span class="cartao__nota">${n.nota}</span>` : ''}`
+        : acao;
+      /* com imagem, a manchete mostra a foto grande (leitores mais velhos pediram fotos maiores) */
+      const fotoManchete = n.imagem
+        ? `<div class="cartao__midia${conter}"${fundo}><img src="${n.imagem}" alt=""${posicao} decoding="async"></div>`
+        : '';
       return `
-      <article class="cartao cartao--destaque${clicavel} revelar" data-categoria="${n.categoria}" data-id="${n.id}">
+      <article class="cartao cartao--destaque${n.imagem ? ' cartao--destaque-foto' : ''}${leva ? ' cartao--link' : ''} revelar" data-categoria="${n.categoria}" data-id="${n.id}">
+        ${fotoManchete}
         <div class="cartao__corpo">
           <span class="etiqueta">${n.categoria}</span>
-          <h3 class="cartao__titulo">${n.titulo}</h3>
+          <h3 class="cartao__titulo">${tituloSemQuebra(n.titulo)}</h3>
           <p class="cartao__texto" id="resumo-${n.id}">${n.resumo}</p>
           <button class="cartao__mais" type="button" aria-expanded="false" aria-controls="resumo-${n.id}" hidden>Continuar lendo</button>
-          <div class="cartao__rodape">${acao}</div>
+          <div class="cartao__rodape">${acaoManchete}</div>
         </div>
       </article>`;
     }
@@ -462,12 +475,14 @@
        cartão vai direto para a notícia. */
     return `
       <article class="cartao cartao--link revelar" data-categoria="${n.categoria}" data-id="${n.id}">
-        <div class="cartao__midia${conter}"${fundo}>
-          <img src="${n.imagem}" alt=""${posicao} loading="lazy" decoding="async">
+        <div class="cartao__midia${n.imagem ? conter : ' cartao__midia--vazia'}"${fundo}>
+          ${n.imagem
+            ? `<img src="${n.imagem}" alt=""${posicao} loading="lazy" decoding="async">`
+            : '<img src="assets/img/marcas/emblema-lions.webp" alt="" loading="lazy" decoding="async">'}
         </div>
         <div class="cartao__corpo">
           <span class="etiqueta">${n.categoria}</span>
-          <h3 class="cartao__titulo"><a class="cartao__abrir" href="${destino.href}"${destino.attrs}>${n.titulo}</a></h3>
+          <h3 class="cartao__titulo"><a class="cartao__abrir" href="${destino.href}"${destino.attrs}>${tituloSemQuebra(n.titulo)}</a></h3>
           ${n.nota ? `<span class="cartao__nota">${n.nota}</span>` : ''}
         </div>
       </article>`;
@@ -492,9 +507,11 @@
        ao lado, a vitrine com as duas próximas notícias que têm foto e link. Artes com texto
        (`ajuste: 'conter'`) e anúncios não entram na vitrine: título por cima ficaria ilegível.
        As demais seguem na ordem de dados.js. */
-    const [primeira, ...resto] = DLC1.noticias;
-    const temManchete = !!(primeira && primeira.destaque);
-    const vaiParaVitrine = (n) => n.url && !n.anuncio && n.ajuste !== 'conter';
+    const primeira = DLC1.noticias.find((n) => n.destaque) || null;
+    const resto = DLC1.noticias.filter((n) => n !== primeira);
+    const temManchete = !!primeira;
+    /* vitrine: notícias com foto de verdade; o clique vai ao link ou à página da notícia */
+    const vaiParaVitrine = (n) => n.imagem && !n.anuncio && n.ajuste !== 'conter';
     const vitrine = temManchete ? resto.filter(vaiParaVitrine).slice(0, 2) : [];
     const ordem = temManchete
       ? [primeira, ...vitrine, ...resto.filter((n) => !vitrine.includes(n))]
@@ -604,7 +621,7 @@
 
     document.title = `${n.titulo} | DLC-1`;
     $('#noticia-tema').textContent = n.categoria;
-    titulo.textContent = n.titulo;
+    titulo.innerHTML = tituloSemQuebra(n.titulo);
 
     /* botão de ação: o link da notícia ou, num anúncio, o site do patrocinador */
     const link = n.url
@@ -612,12 +629,14 @@
       : n.anuncio ? { url: n.anuncio.url, rotulo: n.anuncio.rotulo || 'Conhecer' } : null;
     const externo = link && /^https?:/.test(link.url) ? ' target="_blank" rel="noopener"' : '';
 
+    const paragrafos = (Array.isArray(n.texto) && n.texto.length ? n.texto : [n.resumo])
+      .map((t) => `<p>${t}</p>`).join('');
     alvo.innerHTML = `
-      <figure class="noticia__midia${n.ajuste === 'conter' ? ' noticia__midia--conter' : ''}"${n.fundo ? ` style="background:${n.fundo}"` : ''}>
+      ${n.imagem ? `<figure class="noticia__midia${n.ajuste === 'conter' ? ' noticia__midia--conter' : ''}"${n.fundo ? ` style="background:${n.fundo}"` : ''}>
         <img src="${n.imagem}" alt="${n.titulo}" decoding="async">
-      </figure>
+      </figure>` : ''}
       ${n.nota ? `<p class="noticia__data">${n.nota}</p>` : ''}
-      <p class="noticia__texto">${n.resumo}</p>
+      <div class="noticia__texto">${paragrafos}</div>
       ${link ? `<div class="noticia__acoes"><a class="botao botao--primario botao--com-icone" href="${link.url}"${externo}>${link.rotulo} <span class="botao__icone">${ICONES.seta}</span></a></div>` : ''}`;
 
     /* vizinhas na linha do tempo (anúncios fora); dados.js vem da mais recente para a mais antiga */

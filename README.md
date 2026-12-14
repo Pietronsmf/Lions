@@ -193,7 +193,13 @@ Estão escritas no topo de `assets/css/estilo.css`. Em resumo:
   Artes com texto (`ajuste: 'conter'`) e anúncios não entram na vitrine, porque o título por
   cima ficaria ilegível. As demais notícias seguem na ordem de `dados.js`.
 - **Blocos de notícia**, como num portal: foto, tema e título, sem o resumo na grade.
-  No celular, linhas compactas com miniatura à esquerda.
+  No celular as fotos ocupam a largura toda (pedido de leitores mais velhos), com letra base
+  de 18px.
+- **Manchete**: a primeira notícia com `destaque: true`. Com `imagem`, mostra a foto grande;
+  sem imagem, fica só com o texto. Notícia ainda sem foto aparece na grade com o emblema.
+- **Texto completo**: o campo opcional `texto` (lista de parágrafos) aparece na página da
+  notícia; o `resumo` continua curto, para os cartões. Na manchete sem link, aparece o botão
+  "Ler a notícia completa".
 - **Clique vai direto para a notícia**: se ela tem `url` (vídeo, página do clube, site
   externo), o clique leva para lá; se não tem, abre a página própria da notícia,
   `noticia.html?id=<id>`, com foto, data, texto completo e as notícias vizinhas (mais
@@ -279,7 +285,7 @@ HTML, CSS e JavaScript são sempre revalidados (`.htaccess`): o navegador pergun
 servidor se o arquivo mudou e só baixa de novo quando mudou. Assim uma notícia nova em
 `dados.js` aparece na hora para todo mundo.
 
-As páginas também chamam `estilo.css?v=20261212`, `dados.js?v=…`, `site.js?v=…` e os
+As páginas também chamam `estilo.css?v=20261214c`, `dados.js?v=…`, `site.js?v=…` e os
 ícones com `?v=dlc1`. Isso força a troca para quem guardou a versão antiga antes desta
 regra existir. Numa mudança grande de visual, trocar essa data (buscar e substituir em
 todas as páginas) é uma garantia extra; para o dia a dia não é preciso.

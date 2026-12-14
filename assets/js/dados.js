@@ -58,8 +58,32 @@ const DLC1 = {
      --------------------------------------------------------------------- */
   noticias: [
     {
-      id: 'podcast-dia-mundial-diabetes',
+      id: 'realengo-novos-associados',
       destaque: true,
+      categoria: 'Distrito',
+      titulo: '26 novos associados no LC RJ Realengo UniSãoJosé',
+      resumo: 'No dia 08/12/26, no auditório do Centro Universitário São José, o LC RJ Realengo, sob a presidência do CL Presidente Rafael Marques Nunes, tendo como dirigente investidor a GD Silvia Nunes, deu posse a 26 novos associados que conquistaram o privilégio de se associar à maior ONG do mundo. No AL 2026/27 está em curso uma renovação sem precedentes, rejuvenescendo o DLC-1, o distrito histórico do Brasil, conhecido como o berço do leonismo brasileiro.',
+      nota: '8 de dezembro de 2026'
+    },
+    {
+      id: 'divisao-b2-inhauma',
+      categoria: 'Distrito',
+      titulo: 'Divisão B2 do DLC-1 em Inhaúma',
+      resumo: 'Em 6 de dezembro, os clubes da Divisão B2 realizaram em Inhaúma uma grande ação social, com mais de 400 atendimentos gratuitos à população, sob a liderança do CL Rodrigo Teixeira Ribeiro (LC RJ Colorindo a Vida) e com a presença da Governadora Silvia Regina Nunes.',
+      /* texto completo, um item por parágrafo: aparece na página da notícia */
+      texto: [
+        'No dia 06/12/26, sob a liderança do CL Rodrigo Teixeira Ribeiro (LC RJ Colorindo a Vida), com a Governadora Silvia Regina Nunes, em uma grande ação social com os clubes da Divisão B2, com mais de 400 atendimentos gratuitos à população, oferecendo testes de glicose, aferição de pressão arterial, cálculo de IMC, orientação jurídica com distribuição de brinquedos e pula-pula para a alegria das crianças.',
+        'O LEO Clube Corcovado realizou sua Campanha de Natal e entregou 110 brinquedos, levando alegria para o fim de ano de dezenas de crianças.',
+        'A infraestrutura do evento contou ainda com a unidade móvel da Fundação Armando Fajardo (FAF), viabilizada com o apoio fundamental do CL Ronaldo Brito do LC RJ São Cristóvão.',
+        'Na ocasião, o Subprefeito da Zona Norte 1, Fábio Barbosa, foi homenageado com o pin oficial da governadoria, que traz o inspirador lema "Servir com Equidade", reforçando a parceria entre o Lions Clube e o poder público em prol da nossa comunidade.',
+        'E para fechar esse dia memorável com chave de ouro, todos foram recepcionados com uma feijoada espetacular oferecida pela líder comunitária Euzamar Fonseca Santos.',
+        'Um momento delicioso de altruísmo, celebração e amizade entre todos.',
+        'É o DLC-1 mostrando a felicidade de servir a comunidade de Inhaúma.'
+      ],
+      nota: '6 de dezembro de 2026'
+    },
+    {
+      id: 'podcast-dia-mundial-diabetes',
       categoria: 'Saúde',
       titulo: 'Dia Mundial do Diabetes: podcast especial dos Lions Clubes',
       resumo: 'O diabetes é uma das principais causas globais do LCI e, como líderes humanitários, nosso papel na conscientização e na prevenção é fundamental. Para marcar a data, foi preparado um episódio especial de podcast, com informações essenciais, orientações práticas e histórias inspiradoras. Assista e compartilhe com os associados do seu clube: vamos engajar nossa rede, mobilizar lideranças e estimular campanhas de prevenção que salvam vidas. Nós Servimos!',
@@ -563,7 +587,6 @@ const DLC1 = {
   apoiadores: [
     { nome: 'Revista Fator Brasil', imagem: 'assets/img/anuncios/fator-brasil.webp', url: 'https://www.revistafatorbrasil.com.br/' },
     { nome: 'Flumignano Instituto de Medicina', imagem: 'assets/img/anuncios/instituto-flumignano.webp', url: 'https://www.medicina.flumignano.com/', fundo: '#14305c' },
-    { nome: 'ESIL Imobiliária', imagem: 'assets/img/anuncios/ecil.webp', url: 'https://www.esil.com.br/' },
     { nome: 'EDEL', imagem: 'assets/img/anuncios/edel.webp', url: 'https://edel.com.br/' },
     { nome: '#oMINIMÍDIA Hub de Comunicação', imagem: 'assets/img/anuncios/ominimidia.webp', url: 'https://www.estudio.flumignano.com/' }
   ],
