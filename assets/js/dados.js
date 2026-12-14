@@ -81,7 +81,8 @@ const DLC1 = {
         'Um momento delicioso de altruísmo, celebração e amizade entre todos.',
         'É o DLC-1 mostrando a felicidade de servir a comunidade de Inhaúma.'
       ],
-      imagem: 'assets/img/noticias/divisao-b2-inhauma.webp',
+      /* as 7 fotos da ação em sequência, como um GIF (WebP animado) */
+      imagem: 'assets/img/noticias/divisao-b2-inhauma-animada.webp',
       nota: '6 de dezembro de 2026'
     },
     {
