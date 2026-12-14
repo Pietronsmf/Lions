@@ -63,6 +63,7 @@ const DLC1 = {
       categoria: 'Distrito',
       titulo: '26 novos associados no LC RJ Realengo UniSãoJosé',
       resumo: 'No dia 08/12/26, no auditório do Centro Universitário São José, o LC RJ Realengo, sob a presidência do CL Presidente Rafael Marques Nunes, tendo como dirigente investidor a GD Silvia Nunes, deu posse a 26 novos associados que conquistaram o privilégio de se associar à maior ONG do mundo. No AL 2026/27 está em curso uma renovação sem precedentes, rejuvenescendo o DLC-1, o distrito histórico do Brasil, conhecido como o berço do leonismo brasileiro.',
+      imagem: 'assets/img/noticias/realengo-novos-associados.webp',
       nota: '8 de dezembro de 2026'
     },
     {
